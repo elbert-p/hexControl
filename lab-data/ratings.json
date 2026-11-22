@@ -1,0 +1,3451 @@
+[
+ {
+  "id": "mv48fomlg6vo",
+  "name": "finds-multi-shattered #14",
+  "mapData": [
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 5,
+    "r": -2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "s": -4,
+    "color": 0
+   }
+  ],
+  "regionSize": 5,
+  "colorToWin": 1,
+  "source": "batch:finds-multi-shattered",
+  "metrics": {
+   "N": 40,
+   "k": 5,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 65.83333333333333,
+   "clumps": 9,
+   "multiClumps": 4,
+   "singletons": 5,
+   "maxClumpRatio": 1,
+   "splitClumps": 2,
+   "intactClumps": 2,
+   "splitRatio": 0.5,
+   "shatterAvg": 0.5,
+   "hiddenSplits": 2,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 2.8,
+   "winnerDiameter": 3.2,
+   "edgesPerHex": 4.15,
+   "searchLog": 2.1522883443830563,
+   "tempting": 2,
+   "deepTraps": 2,
+   "trapDepth": 1,
+   "nearMissLog": 4.435127379609151,
+   "humanSolveRate": 0,
+   "humanEffort": 11.491853096329674,
+   "humanRepeat": 0.2826012938372489,
+   "humanFirstTry": 0,
+   "difficulty": "extreme",
+   "shattered": 2
+  },
+  "rating": 1,
+  "ts": 1795298087309
+ },
+ {
+  "id": "m1qqfr3il3jnf5",
+  "name": "finds-multi-shattered #12",
+  "mapData": [
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "s": -1,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "batch:finds-multi-shattered",
+  "metrics": {
+   "N": 42,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 88.33333333333331,
+   "clumps": 5,
+   "multiClumps": 2,
+   "singletons": 3,
+   "maxClumpRatio": 2.5,
+   "splitClumps": 2,
+   "intactClumps": 0,
+   "splitRatio": 1,
+   "shatterAvg": 1,
+   "hiddenSplits": 1,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 2,
+   "bridgeSpan": 4,
+   "winnerDiameter": 4.5,
+   "edgesPerHex": 4.0476190476190474,
+   "searchLog": 4.574633072254517,
+   "tempting": 331,
+   "deepTraps": 147,
+   "trapDepth": 0.7502517623363545,
+   "nearMissLog": 4.66149086671416,
+   "humanSolveRate": 0,
+   "humanEffort": 11.813781191217037,
+   "humanRepeat": 0.24013624751632132,
+   "humanFirstTry": 0,
+   "difficulty": "extreme",
+   "shattered": 2
+  },
+  "rating": 2,
+  "ts": 1795298427471
+ },
+ {
+  "id": "m9umjsc1uq013y",
+  "name": "finds-hardest #12",
+  "mapData": [
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "s": -4,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 3,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 49.16666666666666,
+   "clumps": 4,
+   "multiClumps": 2,
+   "singletons": 2,
+   "maxClumpRatio": 1.75,
+   "splitClumps": 1,
+   "intactClumps": 1,
+   "splitRatio": 0.5,
+   "shatterAvg": 0.5,
+   "hiddenSplits": 0,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 3.6666666666666665,
+   "winnerDiameter": 4.333333333333333,
+   "edgesPerHex": 3.8857142857142857,
+   "searchLog": 3.996336518095784,
+   "tempting": 61,
+   "deepTraps": 51,
+   "trapDepth": 0.9180327868852459,
+   "nearMissLog": 4.905628604319618,
+   "entryChoices": 15,
+   "entryLog": 3.9068905956085187,
+   "footholds": 0,
+   "typicalChoices": 53,
+   "guessBits": 3.9068905956085187,
+   "refuteLog": 8.505811553919594,
+   "refuteDepth": 2,
+   "forcedShare": 0.6666666666666667,
+   "hiddenShare": 0.5755395683453237,
+   "humanSolveRate": 0,
+   "humanEffort": 13.228818690495881,
+   "humanRepeat": 0.9462943071965628,
+   "humanFirstTry": 0,
+   "humanLate": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795369055933
+ },
+ {
+  "id": "mjlhha1479cvb",
+  "name": "finds-interlocked #1",
+  "mapData": [
+   {
+    "q": 0,
+    "r": -5,
+    "s": 5,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -5,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 5,
+    "r": -5,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 1
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 4,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 82.5,
+   "clumps": 4,
+   "multiClumps": 4,
+   "singletons": 0,
+   "maxClumpRatio": 1,
+   "splitClumps": 3,
+   "intactClumps": 1,
+   "splitRatio": 0.75,
+   "shatterAvg": 0.375,
+   "hiddenSplits": 3,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 1,
+   "bridgeSpan": 3.3333333333333335,
+   "winnerDiameter": 4,
+   "edgesPerHex": 3.7714285714285714,
+   "searchLog": 3.058426024457005,
+   "tempting": 1,
+   "deepTraps": 1,
+   "trapDepth": 1,
+   "nearMissLog": 3.993171605030765,
+   "humanSolveRate": 0.025,
+   "humanEffort": 11.957102041562287,
+   "humanRepeat": 0.22175290390707497,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795300453840
+ },
+ {
+  "id": "m1m8ggl81kdtcdt",
+  "name": "finds-hidden-splits #27",
+  "mapData": [
+   {
+    "q": 1,
+    "r": -5,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -5,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -5,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -5,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 4,
+    "s": -4,
+    "color": 1
+   }
+  ],
+  "regionSize": 5,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 3,
+  "metrics": {
+   "N": 40,
+   "k": 5,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 85,
+   "clumps": 8,
+   "multiClumps": 4,
+   "singletons": 4,
+   "maxClumpRatio": 1,
+   "splitClumps": 3,
+   "intactClumps": 1,
+   "splitRatio": 0.75,
+   "shatterAvg": 0.625,
+   "hiddenSplits": 3,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 1,
+   "bridgeSpan": 3.4,
+   "winnerDiameter": 3.6,
+   "edgesPerHex": 4.25,
+   "searchLog": 1.6989700043360187,
+   "tempting": 3,
+   "deepTraps": 2,
+   "trapDepth": 0.6666666666666666,
+   "nearMissLog": 4.183725258045579,
+   "humanSolveRate": 0.025,
+   "humanEffort": 11.220378327695228,
+   "humanRepeat": 0.32549303419576625,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795300669229
+ },
+ {
+  "id": "m1a5p8sj19ntttk",
+  "name": "finds-multi-shattered #25",
+  "mapData": [
+   {
+    "q": 1,
+    "r": -4,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 1
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 1,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 88.33333333333331,
+   "clumps": 4,
+   "multiClumps": 2,
+   "singletons": 2,
+   "maxClumpRatio": 1.75,
+   "splitClumps": 2,
+   "intactClumps": 0,
+   "splitRatio": 1,
+   "shatterAvg": 1,
+   "hiddenSplits": 1,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 2,
+   "bridgeSpan": 3.6666666666666665,
+   "winnerDiameter": 3.6666666666666665,
+   "edgesPerHex": 3.657142857142857,
+   "searchLog": 4.135546068335079,
+   "tempting": 54,
+   "deepTraps": 16,
+   "trapDepth": 0.2962962962962963,
+   "nearMissLog": 5.500257063519743,
+   "humanSolveRate": 0.25,
+   "humanEffort": 8.482740743652002,
+   "humanRepeat": 0.25799166087560804,
+   "humanFirstTry": 0,
+   "difficulty": "hard"
+  },
+  "ts": 1795300719841
+ },
+ {
+  "id": "mfd1z61n624sq",
+  "name": "finds-hidden-splits #37",
+  "mapData": [
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": 0,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "s": -3,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 3,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 68.33333333333333,
+   "clumps": 5,
+   "multiClumps": 3,
+   "singletons": 2,
+   "maxClumpRatio": 1,
+   "splitClumps": 2,
+   "intactClumps": 1,
+   "splitRatio": 0.6666666666666666,
+   "shatterAvg": 0.3333333333333333,
+   "hiddenSplits": 2,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 4,
+   "winnerDiameter": 4.333333333333333,
+   "edgesPerHex": 3.8857142857142857,
+   "searchLog": 4.14035088925253,
+   "tempting": 2,
+   "deepTraps": 2,
+   "trapDepth": 1,
+   "nearMissLog": 4.783439035824094,
+   "humanSolveRate": 0,
+   "humanEffort": 12.965784284662087,
+   "humanRepeat": 0.25496554519659503,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795300920932
+ },
+ {
+  "id": "m1tspw8nsdurkf",
+  "name": "finds-best-per-config #62",
+  "mapData": [
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 5,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 75,
+   "clumps": 5,
+   "multiClumps": 3,
+   "singletons": 2,
+   "maxClumpRatio": 1,
+   "splitClumps": 2,
+   "intactClumps": 1,
+   "splitRatio": 0.6666666666666666,
+   "shatterAvg": 0.5,
+   "hiddenSplits": 2,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 1,
+   "bridgeSpan": 4,
+   "winnerDiameter": 4.333333333333333,
+   "edgesPerHex": 4.114285714285714,
+   "searchLog": 4.273880551511211,
+   "tempting": 2,
+   "deepTraps": 2,
+   "trapDepth": 1,
+   "nearMissLog": 4.625281575848903,
+   "humanSolveRate": 0.025,
+   "humanEffort": 11.938476938666351,
+   "humanRepeat": 0.2674168459374483,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795362236992
+ },
+ {
+  "id": "m1q0ifoho89tuz",
+  "name": "finds-hidden-splits #6",
+  "mapData": [
+   {
+    "q": 1,
+    "r": -5,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -5,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -5,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 1,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 63.33333333333333,
+   "clumps": 4,
+   "multiClumps": 4,
+   "singletons": 0,
+   "maxClumpRatio": 1,
+   "splitClumps": 2,
+   "intactClumps": 2,
+   "splitRatio": 0.5,
+   "shatterAvg": 0.25,
+   "hiddenSplits": 2,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 4,
+   "winnerDiameter": 4.333333333333333,
+   "edgesPerHex": 3.657142857142857,
+   "searchLog": 3.933689708957895,
+   "tempting": 1,
+   "deepTraps": 1,
+   "trapDepth": 1,
+   "nearMissLog": 3.3790404105101395,
+   "humanSolveRate": 0,
+   "humanEffort": 12.965784284662087,
+   "humanRepeat": 0.32525448376151234,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795362426434
+ },
+ {
+  "id": "m11mu12n1mdf0s4",
+  "name": "finds-hardest #6",
+  "mapData": [
+   {
+    "q": 0,
+    "r": -4,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -3,
+    "s": 5,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -3,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -2,
+    "s": 5,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -5,
+    "r": -1,
+    "s": 6,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": -1,
+    "s": 5,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -6,
+    "r": 0,
+    "s": 6,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 0,
+    "s": 5,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 0,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 3,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 91.66666666666669,
+   "clumps": 4,
+   "multiClumps": 3,
+   "singletons": 1,
+   "maxClumpRatio": 1.25,
+   "splitClumps": 3,
+   "intactClumps": 0,
+   "splitRatio": 1,
+   "shatterAvg": 0.6666666666666666,
+   "hiddenSplits": 2,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 1,
+   "bridgeSpan": 3.6666666666666665,
+   "winnerDiameter": 4,
+   "edgesPerHex": 3.942857142857143,
+   "searchLog": 3.8714561740229536,
+   "tempting": 7,
+   "deepTraps": 6,
+   "trapDepth": 0.8571428571428571,
+   "nearMissLog": 4.497579220668716,
+   "humanSolveRate": 0,
+   "humanEffort": 12.965784284662087,
+   "humanRepeat": 0.25604970568999347,
+   "humanFirstTry": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795363215002
+ },
+ {
+  "id": "m9mo7qk1deczfl",
+  "name": "finds-hidden-splits #49",
+  "mapData": [
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 4,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 5,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 5,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 5,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 5,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 6,
+    "s": -2,
+    "color": 0
+   }
+  ],
+  "regionSize": 5,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 1,
+  "metrics": {
+   "N": 35,
+   "k": 5,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 78.75,
+   "clumps": 6,
+   "multiClumps": 4,
+   "singletons": 2,
+   "maxClumpRatio": 1,
+   "splitClumps": 3,
+   "intactClumps": 1,
+   "splitRatio": 0.75,
+   "shatterAvg": 0.5,
+   "hiddenSplits": 3,
+   "forcedSplits": 0,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 3.5,
+   "winnerDiameter": 3.75,
+   "edgesPerHex": 4.171428571428572,
+   "searchLog": 3.3322364154914434,
+   "tempting": 2,
+   "deepTraps": 2,
+   "trapDepth": 1,
+   "nearMissLog": 3.9747188888152136,
+   "humanSolveRate": 0.525,
+   "humanEffort": 8.393288298044363,
+   "humanRepeat": 0.6873686974789915,
+   "humanFirstTry": 0,
+   "difficulty": "hard"
+  },
+  "ts": 1795363845561
+ },
+ {
+  "id": "mhor43h2n24h6",
+  "name": "#6",
+  "mapData": [
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 3,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "s": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 1
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 5,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 41.66666666666666,
+   "clumps": 5,
+   "multiClumps": 3,
+   "singletons": 2,
+   "maxClumpRatio": 1.25,
+   "splitClumps": 1,
+   "intactClumps": 2,
+   "splitRatio": 0.3333333333333333,
+   "shatterAvg": 0.16666666666666666,
+   "hiddenSplits": 0,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 3.6666666666666665,
+   "winnerDiameter": 4,
+   "edgesPerHex": 3.7714285714285714,
+   "searchLog": 4.277035888172111,
+   "tempting": 6,
+   "deepTraps": 6,
+   "trapDepth": 1,
+   "nearMissLog": 4.508940252988051,
+   "entryChoices": 17,
+   "entryLog": 4.087462841250339,
+   "footholds": 0,
+   "typicalChoices": 28,
+   "guessBits": 7.257387842692651,
+   "refuteLog": 8.162391328756906,
+   "refuteDepth": 2,
+   "forcedShare": 0.33333333333333337,
+   "hiddenShare": 0.5985533453887885,
+   "humanSolveRate": 0.041666666666666664,
+   "humanEffort": 12.224403707094922,
+   "humanRepeat": 0.9143613000755858,
+   "humanFirstTry": 0,
+   "humanLate": 0,
+   "difficulty": "extreme"
+  },
+  "ts": 1795368038196
+ },
+ {
+  "id": "mbinsqh1vd1vsf",
+  "name": "#8",
+  "mapData": [
+   {
+    "q": 0,
+    "r": 0,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "s": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "s": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "s": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "s": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "s": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "s": -2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "s": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "s": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "s": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "s": 4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "s": -4,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "s": -4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "s": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "s": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "s": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "s": 4,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -3,
+    "s": 4,
+    "color": 0
+   }
+  ],
+  "regionSize": 7,
+  "colorToWin": 1,
+  "source": "editor",
+  "rating": 5,
+  "metrics": {
+   "N": 35,
+   "k": 7,
+   "slack": 0,
+   "unique": 1,
+   "ideas": 1,
+   "bait": 66.66666666666666,
+   "clumps": 5,
+   "multiClumps": 1,
+   "singletons": 4,
+   "maxClumpRatio": 2,
+   "splitClumps": 1,
+   "intactClumps": 0,
+   "splitRatio": 1,
+   "shatterAvg": 1,
+   "hiddenSplits": 0,
+   "forcedSplits": 1,
+   "freeDistricts": 0,
+   "bridgedRatio": 1,
+   "interlock": 0,
+   "bridgeSpan": 5,
+   "winnerDiameter": 5.666666666666667,
+   "edgesPerHex": 4,
+   "searchLog": 3.454387467146955,
+   "tempting": 140,
+   "deepTraps": 55,
+   "trapDepth": 0.45357142857142857,
+   "nearMissLog": 4.98412208286111,
+   "entryChoices": 5,
+   "entryLog": 2.321928094887362,
+   "footholds": 1,
+   "typicalChoices": 28,
+   "guessBits": 2.321928094887362,
+   "refuteLog": 5.087462841250339,
+   "refuteDepth": 2,
+   "forcedShare": 0.6666666666666667,
+   "hiddenShare": 0.6507936507936508,
+   "humanSolveRate": 1,
+   "humanEffort": 3.1609918766723046,
+   "humanRepeat": 0.5502092050209205,
+   "humanFirstTry": 0.20833333333333334,
+   "humanLate": 0,
+   "difficulty": "medium"
+  },
+  "ts": 1795368044544
+ }
+]

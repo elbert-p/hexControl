@@ -25,6 +25,13 @@ export const colorScheme = {
   },
 };
 
+/**
+ * The full daily Hexle's buttons: a deeper shade of the "medium" orange (dark enough for white
+ * text), so they stand apart from the green Beginner ones.
+ */
+export const HEXLE_FULL_COLOR = "#f6b45f";
+export const HEXLE_FULL_HOVER = "#eda24a";
+
 /** Difficulty → hex tile color on the level select map. */
 export function difficultyColor(diff) {
   switch (diff) {

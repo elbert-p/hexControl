@@ -5,7 +5,7 @@ import GoogleSignInButton from "./GoogleSignInButton"; // Adjust the path if nee
 import { useAuth } from "../context/AuthContext";
 import { supabase } from "../supabaseClient"; // Import supabase for sign out
 import ProfileImage from "./ProfileImage";
-import { formatTime, getHexleStats, getTodayKey } from "../app/hexle/daily";
+import { BEGINNER_COUNT, formatTime, getHexleStats, getTodayKey } from "../app/hexle/daily";
 import allPuzzles from "../app/puzzleData";
 
 const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, completedPuzzles: completedProp, title, isHexle = false }) => {
@@ -14,6 +14,7 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
   const [overlayType, setOverlayType] = useState(null);
   const [completionCounts, setCompletionCounts] = useState({});
   const [hexleStats, setHexleStats] = useState(null);
+  const [beginnerStats, setBeginnerStats] = useState(null);
   const [storedCompleted, setStoredCompleted] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const { session, localDataVersion } = useAuth();
@@ -56,8 +57,12 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
 
   // Refresh daily Hexle stats whenever the stats popup opens.
   useEffect(() => {
-    if (overlayType === "stats") setHexleStats(getHexleStats(getTodayKey()));
+    if (overlayType !== "stats") return;
+    setHexleStats(getHexleStats(getTodayKey()));
+    setBeginnerStats(getHexleStats(getTodayKey(), BEGINNER_COUNT));
   }, [overlayType, localDataVersion]);
+
+  const timeOrDash = (ms) => (ms == null ? "-" : formatTime(ms));
 
   // Toggle overlay: if the current overlay is open, close it; otherwise, open the requested overlay.
   const toggleOverlay = (type) => {
@@ -187,13 +192,20 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
         {hexleStats && hexleStats.played > 0 ? (
           <>
             Played&nbsp;{hexleStats.played}, Streak&nbsp;{hexleStats.currentStreak}
-            &nbsp;(Max&nbsp;{hexleStats.maxStreak}), Best&nbsp;{formatTime(hexleStats.bestTotal)},
-            Avg&nbsp;{formatTime(hexleStats.avgTotal)}
+            &nbsp;(Max&nbsp;{hexleStats.maxStreak}), Best&nbsp;{timeOrDash(hexleStats.bestTotal)},
+            Avg&nbsp;{timeOrDash(hexleStats.avgTotal)}
           </>
         ) : (
           "None yet - play today's!"
         )}
       </li>
+      {/* Played and streaks are shared; the Beginner (first 3 puzzles) has its own times. */}
+      {beginnerStats && beginnerStats.played > 0 && (
+        <li style={{ marginTop: "15px" }}>
+          <strong>Beginner Hexle:</strong> Best&nbsp;{timeOrDash(beginnerStats.bestTotal)},
+          Avg&nbsp;{timeOrDash(beginnerStats.avgTotal)}
+        </li>
+      )}
     </ul>
   );
 

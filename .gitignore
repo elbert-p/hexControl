@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# hex lab (dev-only puzzle tool): batch output can get large
+/lab-data/batches/

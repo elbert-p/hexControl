@@ -4,9 +4,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiShare2, FiX } from "react-icons/fi";
 import HexIcon from "./HexIcon";
-import { difficultyColor } from "../app/difficultyStyles";
+import { HEXLE_FULL_COLOR, HEXLE_FULL_HOVER, difficultyColor } from "../app/difficultyStyles";
 import {
-  DAILY_PUZZLES,
   buildShareText,
   formatCountdown,
   formatTime,
@@ -34,9 +33,22 @@ async function copyText(text) {
 
 /**
  * Wordle-style end-of-gauntlet popup: total time, stats, per-puzzle times,
- * next-Hexle countdown and a share button.
+ * next-Hexle countdown and a share button. `puzzles`/`times` are the version's puzzles
+ * (all 5, or the Beginner's first 3); `onContinue` adds a "Finish full Hexle" button.
  */
-export default function HexleResults({ dateKey, times, stats, onClose, onReview, onHome }) {
+export default function HexleResults({
+  dateKey,
+  name,
+  path,
+  puzzles,
+  times,
+  stats,
+  onClose,
+  onReview,
+  onHome,
+  homeLabel = "More puzzles",
+  onContinue,
+}) {
   const [remaining, setRemaining] = useState(() => msUntilLocalMidnight());
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
@@ -56,7 +68,7 @@ export default function HexleResults({ dateKey, times, stats, onClose, onReview,
   };
 
   const handleShare = async () => {
-    const text = buildShareText(dateKey, times, `${window.location.origin}/hexle`);
+    const text = buildShareText(dateKey, times, `${window.location.origin}${path}`, name);
     const isTouch = window.matchMedia?.("(pointer: coarse)").matches;
     if (isTouch && typeof navigator.share === "function") {
       try {
@@ -92,7 +104,9 @@ export default function HexleResults({ dateKey, times, stats, onClose, onReview,
       <div className="overlayContainer hexleBackdrop" onClick={onClose}>
         <div className="overlayBox hexleBox" onClick={(e) => e.stopPropagation()}>
           <div className="hexleScroll">
-            <h2 className="hexleTitle">Hexle #{getHexleNumber(dateKey)}</h2>
+            <h2 className="hexleTitle">
+              {name} #{getHexleNumber(dateKey)}
+            </h2>
             <div className="hexleTotal">{formatTime(total)}</div>
             {stats.isPersonalBest && <div className="hexleBest">★ Personal best!</div>}
 
@@ -108,7 +122,7 @@ export default function HexleResults({ dateKey, times, stats, onClose, onReview,
 
             <h3 className="hexleSection">Today&apos;s Times</h3>
             <div className="hexleRows">
-              {DAILY_PUZZLES.map((puzzle, i) => {
+              {puzzles.map((puzzle, i) => {
                 const color = difficultyColor(puzzle.difficulty);
                 const avg = stats.prevAvgPerPuzzle[i];
                 const diff = avg == null ? null : times[i] - avg;
@@ -159,11 +173,16 @@ export default function HexleResults({ dateKey, times, stats, onClose, onReview,
               </button>
             </div>
 
-            <div className="overlayActions inlineLink hexleActions">
+            <div className={`overlayActions hexleActions ${onContinue ? "" : "inlineLink"}`}>
               <div className="overlayButtons">
                 <button className="overlayButton" onClick={onHome}>
-                  More puzzles
+                  {homeLabel}
                 </button>
+                {onContinue && (
+                  <button className="overlayButton hexleFull" onClick={onContinue}>
+                    Finish full Hexle
+                  </button>
+                )}
               </div>
               <button className="overlayLink" onClick={() => onReview(null)}>
                 Review
@@ -344,6 +363,12 @@ export default function HexleResults({ dateKey, times, stats, onClose, onReview,
         }
         .hexleShare:hover {
           background-color: #4688e0;
+        }
+        .hexleFull {
+          background-color: ${HEXLE_FULL_COLOR};
+        }
+        .hexleFull:hover {
+          background-color: ${HEXLE_FULL_HOVER};
         }
         .hexleActions {
           margin: 18px auto 4px;

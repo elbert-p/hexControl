@@ -5,20 +5,39 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FiCalendar, FiCheckCircle } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
+import { HEXLE_FULL_COLOR, HEXLE_FULL_HOVER } from "../app/difficultyStyles";
 import {
+  BEGINNER_COUNT,
   DAILY_COUNT,
+  HEXLE_MODES,
   formatTime,
   getHexleNumber,
   getHexleStats,
   getTodayKey,
-  hasStartedDaily,
   isDailyDone,
   loadDailyState,
   prefetchDailyMaps,
+  recordCompletion,
   totalTime,
 } from "../app/hexle/daily";
 
-/** Prominent Level Select banner for today's Hexle: play → continue → complete. */
+/** Status of one Hexle version (the first `count` puzzles of today's shared progress). */
+function versionInfo(state, count) {
+  const times = state.times.slice(0, count);
+  const solved = state.solutions.slice(0, count).filter(Boolean).length;
+  return {
+    done: isDailyDone(state, count),
+    started: totalTime(times) > 0 || solved > 0,
+    solved,
+    total: totalTime(times),
+  };
+}
+
+/**
+ * Level Select banners for today's Hexle: the full gauntlet (orange), plus a smaller, green
+ * Beginner banner (its first 3 puzzles) until the full one is done. Each goes play → continue
+ * → complete.
+ */
 export default function DailyButton() {
   const router = useRouter();
   const { localDataVersion } = useAuth();
@@ -27,13 +46,14 @@ export default function DailyButton() {
   useEffect(() => {
     const todayKey = getTodayKey();
     const state = loadDailyState(todayKey);
+    // Make sure a finished version counts toward the streak shown here, even if it was
+    // finished before Beginner existed or on another device (no-op if already recorded).
+    recordCompletion(state);
     setInfo({
       number: getHexleNumber(todayKey),
-      done: isDailyDone(state),
-      started: hasStartedDaily(state),
-      solved: state.solutions.filter(Boolean).length,
-      total: totalTime(state.times),
-      streak: getHexleStats(todayKey).currentStreak,
+      full: versionInfo(state, DAILY_COUNT),
+      beginner: versionInfo(state, BEGINNER_COUNT),
+      streak: getHexleStats(todayKey).currentStreak, // shared by both versions
     });
     // Warm up today's puzzles so they're ready by the time the player clicks.
     prefetchDailyMaps(todayKey);
@@ -41,23 +61,76 @@ export default function DailyButton() {
 
   if (!info) return null;
 
-  const { number, done, started, solved, total, streak } = info;
-  const title = done
-    ? `Hexle #${number} Complete`
-    : started
-    ? `Continue Hexle #${number}`
-    : `Daily Hexle #${number}`;
-  const subtitle = done
-    ? `${formatTime(total)}${streak >= 2 ? ` · 🔥 ${streak} day streak` : ""}`
-    : started
-    ? `${formatTime(total)} · ${solved}/${DAILY_COUNT} solved`
-    : `${DAILY_COUNT} puzzles · 1 clock`;
+  const { number, full, beginner, streak } = info;
+  const doneSubtitle = (total) => `${formatTime(total)}${streak > 0 ? ` · 🔥 ${streak} day streak` : ""}`;
 
+  const remaining = DAILY_COUNT - full.solved;
+  const fullBanner = {
+    title: full.done
+      ? `Hexle #${number} Complete`
+      : full.started
+      ? `Continue Hexle #${number}`
+      : `Daily Hexle #${number}`,
+    subtitle: full.done
+      ? doneSubtitle(full.total)
+      : full.solved >= BEGINNER_COUNT
+      ? `${formatTime(full.total)} · ${full.solved}/${DAILY_COUNT} · ${
+          remaining === 1 ? "Finish the last harder one" : "Finish the two harder ones"
+        }`
+      : full.started
+      ? `${formatTime(full.total)} · ${full.solved}/${DAILY_COUNT} solved`
+      : `${DAILY_COUNT} puzzles · 1 clock`,
+  };
+
+  const beginnerBanner = {
+    title: beginner.done ? "Beginner Complete" : beginner.started ? "Continue Beginner" : "Beginner Hexle",
+    subtitle: beginner.done
+      ? doneSubtitle(beginner.total)
+      : beginner.started
+      ? `${formatTime(beginner.total)} · ${beginner.solved}/${BEGINNER_COUNT} solved`
+      : `First ${BEGINNER_COUNT} puzzles of Hexle #${number}`,
+  };
+
+  return (
+    <div className="dailyRow">
+      <Banner
+        {...fullBanner}
+        done={full.done}
+        fresh={!full.started}
+        full
+        onClick={() => router.push(HEXLE_MODES.full.path)}
+      />
+      {/* Beginner is just the first puzzles, so it isn't needed once the full Hexle is done. */}
+      {!full.done && (
+        <Banner
+          {...beginnerBanner}
+          done={beginner.done}
+          compact
+          onClick={() => router.push(HEXLE_MODES.beginner.path)}
+        />
+      )}
+
+      <style jsx>{`
+        .dailyRow {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 10px;
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function Banner({ title, subtitle, done, fresh = false, full = false, compact = false, onClick }) {
   return (
     <>
       <button
-        className={`dailyButton ${done ? "done" : started ? "" : "fresh"}`}
-        onClick={() => router.push("/hexle")}
+        className={`dailyButton ${full ? "full" : ""} ${done ? "done" : fresh ? "fresh" : ""} ${
+          compact ? "compact" : ""
+        }`}
+        onClick={onClick}
       >
         <span className="dailyIcon">{done ? <FiCheckCircle /> : <FiCalendar />}</span>
         <span className="dailyText">
@@ -87,6 +160,12 @@ export default function DailyButton() {
         }
         .dailyButton:active {
           transform: scale(0.97);
+        }
+        .dailyButton.full {
+          background-color: ${HEXLE_FULL_COLOR};
+        }
+        .dailyButton.full:hover {
+          background-color: ${HEXLE_FULL_HOVER};
         }
         .dailyButton.fresh {
           animation: dailyPulse 1.8s ease-in-out infinite;
@@ -118,6 +197,18 @@ export default function DailyButton() {
           font-size: 12px;
           opacity: 0.9;
         }
+        /* Beginner: a smaller box (same text size, so the two read as a pair). */
+        .dailyButton.compact {
+          padding: 5px 14px;
+          gap: 10px;
+          border-width: 3px;
+        }
+        .compact .dailyIcon {
+          font-size: 22px;
+        }
+        .compact .dailyText {
+          gap: 2px;
+        }
         @keyframes dailyPulse {
           0%,
           100% {
@@ -140,6 +231,13 @@ export default function DailyButton() {
           }
           .dailySubtitle {
             font-size: 11px;
+          }
+          .dailyButton.compact {
+            padding: 4px 12px;
+            gap: 8px;
+          }
+          .compact .dailyIcon {
+            font-size: 20px;
           }
         }
       `}</style>

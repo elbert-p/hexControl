@@ -18,6 +18,17 @@ export const DAILY_PUZZLE_IDS = ["A", "B", "C", "D", "E"];
 export const DAILY_PUZZLES = DAILY_PUZZLE_IDS.map((id) => puzzles.find((p) => p.id === id));
 export const DAILY_COUNT = DAILY_PUZZLE_IDS.length;
 
+/**
+ * The Beginner Hexle is the first few puzzles of the same daily gauntlet: same maps, same
+ * progress state and same clock, so finishing them in either version completes Beginner.
+ */
+export const BEGINNER_COUNT = 3;
+
+export const HEXLE_MODES = {
+  full: { id: "full", count: DAILY_COUNT, path: "/hexle", name: "Hexle" },
+  beginner: { id: "beginner", count: BEGINNER_COUNT, path: "/hexle/beginner", name: "Beginner Hexle" },
+};
+
 /** Hexle #1 is this local date. */
 export const HEXLE_EPOCH = "2026-11-19";
 
@@ -306,24 +317,43 @@ export function saveDailyState(state) {
 }
 
 export const totalTime = (times) => times.reduce((sum, t) => sum + (t || 0), 0);
-export const isDailyDone = (state) => state.solutions.every(Boolean);
-/** Index of the first unsolved puzzle, or -1 when the gauntlet is finished. */
-export const currentDailyIndex = (state) => state.solutions.findIndex((s) => !s);
+/** Whether the first `count` puzzles are solved (all of them by default). */
+export const isDailyDone = (state, count = DAILY_COUNT) =>
+  state.solutions.slice(0, count).every(Boolean);
+/** Index of the first unsolved puzzle among the first `count`, or -1 when they're all solved. */
+export const currentDailyIndex = (state, count = DAILY_COUNT) =>
+  state.solutions.slice(0, count).findIndex((s) => !s);
 export const hasStartedDaily = (state) =>
   totalTime(state.times) > 0 || state.solutions.some(Boolean);
 
+/** How many puzzles the longest finished version covers: 5 (full), 3 (Beginner) or 0. */
+function finishedCount(state) {
+  const counts = Object.values(HEXLE_MODES).map((m) => m.count).sort((a, b) => b - a);
+  return counts.find((count) => isDailyDone(state, count)) ?? 0;
+}
+
 /* ─────────────────────────── history & stats ─────────────────────────── */
-// { [dateKey]: { total, times: [ms × 5] } } for completed days only.
+// { [dateKey]: { total, times: [ms × 3 or 5] } }, one entry per day with at least the Beginner
+// puzzles finished. `times` covers the longest finished version, so a day finished in Beginner
+// and then in full is upgraded in place and never counts twice.
 
 export function loadHistory() {
   return readJSON(HISTORY_KEY, {});
 }
 
-/** Record a finished gauntlet. Idempotent: the first recorded result for a day wins. */
-export function recordCompletion(dateKey, times) {
+const entryLength = (entry) => (Array.isArray(entry?.times) ? entry.times.length : 0);
+
+/**
+ * Record a day's progress in the history once a version is finished. Idempotent: the first
+ * result for a version wins, and finishing a longer version replaces a shorter one. Solved
+ * puzzles never gain time, so the first times are the same either way.
+ */
+export function recordCompletion(state) {
   const history = loadHistory();
-  if (!history[dateKey]) {
-    history[dateKey] = { total: totalTime(times), times: [...times] };
+  const count = finishedCount(state);
+  if (count > entryLength(history[state.date])) {
+    const times = state.times.slice(0, count);
+    history[state.date] = { total: totalTime(times), times };
     writeJSON(HISTORY_KEY, history);
   }
   return history;
@@ -332,10 +362,18 @@ export function recordCompletion(dateKey, times) {
 const average = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : null);
 const minimum = (arr) => (arr.length ? Math.min(...arr) : null);
 
-export function getHexleStats(todayKey) {
+/**
+ * Stats for the version covering the first `count` puzzles. Played and streaks are shared by
+ * both versions (any day with at least the Beginner finished); total times only count days
+ * where this version was finished; per-puzzle averages use every day that puzzle was solved.
+ */
+export function getHexleStats(todayKey, count = DAILY_COUNT) {
   const history = loadHistory();
   const dates = Object.keys(history).filter(
-    (k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(history[k]?.total)
+    (k) =>
+      /^\d{4}-\d{2}-\d{2}$/.test(k) &&
+      Number.isFinite(history[k]?.total) &&
+      entryLength(history[k]) >= BEGINNER_COUNT
   );
   const days = new Set(dates.map(dayIndex));
   const today = dayIndex(todayKey);
@@ -358,9 +396,14 @@ export function getHexleStats(todayKey) {
   const prevEntries = dates.filter((k) => k !== todayKey).map((k) => history[k]);
   const perPuzzle = (list, i) => list.map((e) => e.times?.[i]).filter(Number.isFinite);
 
-  const totals = entries.map((e) => e.total);
-  const prevTotals = prevEntries.map((e) => e.total);
+  // This version's total for each day it was finished (a full day's first 3 count for Beginner).
+  const versionTotals = (list) =>
+    list.filter((e) => entryLength(e) >= count).map((e) => totalTime(e.times.slice(0, count)));
+  const totals = versionTotals(entries);
+  const prevTotals = versionTotals(prevEntries);
   const todayEntry = history[todayKey] ?? null;
+  const todayTotal = entryLength(todayEntry) >= count ? totalTime(todayEntry.times.slice(0, count)) : null;
+  const puzzleIndexes = DAILY_PUZZLE_IDS.slice(0, count).map((_, i) => i);
 
   return {
     played: dates.length,
@@ -368,11 +411,11 @@ export function getHexleStats(todayKey) {
     maxStreak,
     avgTotal: average(totals),
     bestTotal: minimum(totals),
-    avgPerPuzzle: DAILY_PUZZLE_IDS.map((_, i) => average(perPuzzle(entries, i))),
-    bestPerPuzzle: DAILY_PUZZLE_IDS.map((_, i) => minimum(perPuzzle(entries, i))),
+    avgPerPuzzle: puzzleIndexes.map((i) => average(perPuzzle(entries, i))),
+    bestPerPuzzle: puzzleIndexes.map((i) => minimum(perPuzzle(entries, i))),
     // Averages *before* today, for the "vs your average" comparison.
-    prevAvgPerPuzzle: DAILY_PUZZLE_IDS.map((_, i) => average(perPuzzle(prevEntries, i))),
-    isPersonalBest: !!todayEntry && prevTotals.length > 0 && todayEntry.total < Math.min(...prevTotals),
+    prevAvgPerPuzzle: puzzleIndexes.map((i) => average(perPuzzle(prevEntries, i))),
+    isPersonalBest: todayTotal !== null && prevTotals.length > 0 && todayTotal < Math.min(...prevTotals),
   };
 }
 
@@ -386,10 +429,11 @@ const DIFFICULTY_EMOJI = {
   extreme: "🟪",
 };
 
-export function buildShareText(dateKey, times, url) {
-  const lines = [`Hexle #${getHexleNumber(dateKey)} ⏱️ ${formatTime(totalTime(times))}`];
-  DAILY_PUZZLES.forEach((p, i) => {
-    lines.push(`${DIFFICULTY_EMOJI[p.difficulty] ?? "⬜"} ${formatTime(times[i])}`);
+/** Share text for the puzzles in `times` (all 5, or the Beginner's first 3). */
+export function buildShareText(dateKey, times, url, name = HEXLE_MODES.full.name) {
+  const lines = [`${name} #${getHexleNumber(dateKey)} ⏱️ ${formatTime(totalTime(times))}`];
+  times.forEach((t, i) => {
+    lines.push(`${DIFFICULTY_EMOJI[DAILY_PUZZLES[i]?.difficulty] ?? "⬜"} ${formatTime(t)}`);
   });
   if (url) lines.push(url);
   return lines.join("\n");
@@ -420,9 +464,16 @@ function cleanDaily(daily) {
   return { ...emptyDailyState(daily.date), ...daily };
 }
 
-/** Union of two histories; `primary` wins if both have the same day. */
+/**
+ * Union of two histories. For a day in both, the longer entry wins (full beats Beginner),
+ * else `primary`.
+ */
 export function mergeHexleHistory(primary, secondary) {
-  return { ...cleanHistory(secondary), ...cleanHistory(primary) };
+  const merged = cleanHistory(secondary);
+  Object.entries(cleanHistory(primary)).forEach(([date, entry]) => {
+    if (entryLength(entry) >= entryLength(merged[date])) merged[date] = entry;
+  });
+  return merged;
 }
 
 /** The progress worth keeping: the newer day, else more puzzles solved, else more time played. */

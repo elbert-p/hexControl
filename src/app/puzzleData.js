@@ -518,6 +518,16 @@ const puzzles = [
       // },
       //generateMapData(35, 0.2, 0.5, 0.4)
       //generateMapData(35, 1, 1, 0.4)
+      // {
+      //   id: "NEW1",
+      //   q: 0,
+      //   r: 0,
+      //   s: 0,
+      //   difficulty: "hard",
+      //   mapData: [{q:1,r:-3,s:2,color:0},{q:2,r:-3,s:1,color:0},{q:3,r:-3,s:0,color:0},{q:4,r:-3,s:-1,color:1},{q:0,r:-2,s:2,color:0},{q:1,r:-2,s:1,color:1},{q:2,r:-2,s:0,color:1},{q:3,r:-2,s:-1,color:0},{q:-1,r:-1,s:2,color:0},{q:0,r:-1,s:1,color:0},{q:1,r:-1,s:0,color:0},{q:2,r:-1,s:-1,color:0},{q:-2,r:0,s:2,color:0},{q:-1,r:0,s:1,color:0},{q:0,r:0,s:0,color:1},{q:1,r:0,s:-1,color:1},{q:2,r:0,s:-2,color:1},{q:3,r:0,s:-3,color:1},{q:-4,r:1,s:3,color:0},{q:-3,r:1,s:2,color:1},{q:-2,r:1,s:1,color:0},{q:-1,r:1,s:0,color:0},{q:0,r:1,s:-1,color:0},{q:1,r:1,s:-2,color:0},{q:2,r:1,s:-3,color:0},{q:-4,r:2,s:2,color:0},{q:-3,r:2,s:1,color:0},{q:-2,r:2,s:0,color:1},{q:-1,r:2,s:-1,color:0},{q:0,r:2,s:-2,color:1},{q:1,r:2,s:-3,color:0},{q:-3,r:3,s:0,color:0},{q:-2,r:3,s:-1,color:1},{q:-1,r:3,s:-2,color:1},{q:0,r:3,s:-3,color:0}],
+      //   colorToWin: 1,
+      //   regionSize: 7,
+      // },
       {
         id: "A",
         q: -1,
