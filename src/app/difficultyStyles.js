@@ -32,6 +32,17 @@ export const colorScheme = {
 export const HEXLE_FULL_COLOR = "#f6b45f";
 export const HEXLE_FULL_HOVER = "#eda24a";
 
+/** The Beginner Hexle's buttons: the app's standard green button. */
+export const HEXLE_BEGINNER_COLOR = "#a3bf56";
+export const HEXLE_BEGINNER_HOVER = "#8fae45";
+
+/** The Hexle Archive's buttons: a soft purple, apart from the orange, green and (Share) blue ones. */
+export const HEXLE_ARCHIVE_COLOR = "#9d86d6";
+export const HEXLE_ARCHIVE_HOVER = "#8a71c9";
+
+/** Outline marking a finished Hexle day: thick for the full Hexle, thin for the Beginner. */
+export const HEXLE_DONE_OUTLINE = "#228B22";
+
 /** Difficulty → hex tile color on the level select map. */
 export function difficultyColor(diff) {
   switch (diff) {

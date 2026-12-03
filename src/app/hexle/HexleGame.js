@@ -1,11 +1,13 @@
 // app/hexle/HexleGame.js — the daily Hexle gauntlet. `mode` "beginner" plays only the first
 // 3 puzzles; both versions share the same progress, so either picks up where the other left off.
+// With `?date=YYYY-MM-DD` it plays (or reviews) that past day from the archive instead.
 "use client";
 
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { FiClock, FiPause, FiPlay } from "react-icons/fi";
 import { useAuth } from "../../context/AuthContext";
+import { useArchive } from "../../context/ArchiveContext";
 import PuzzleHeader from "../../components/PuzzleHeader";
 import HexPuzzleWrapper from "../../components/HexPuzzleWrapper";
 import HexIcon from "../../components/HexIcon";
@@ -13,7 +15,6 @@ import HexleResults from "../../components/HexleResults";
 import CenteredStage from "../../components/CenteredStage";
 import { colorScheme, difficultyColor } from "../difficultyStyles";
 import {
-  DAILY_PUZZLES,
   HEXLE_MODES,
   currentDailyIndex,
   formatTime,
@@ -22,18 +23,22 @@ import {
   getHexleNumber,
   getHexleStats,
   getTodayKey,
+  hexlePuzzlesFor,
+  hexleUrl,
+  isArchiveDate,
   isDailyDone,
   loadDailyState,
+  markSolved,
   prefetchDailyMaps,
   recordCompletion,
+  reviewBoard,
   saveDailyState,
+  solvedCount,
   totalTime,
 } from "./daily";
 
 // The page re-renders every clock tick; memoizing keeps the puzzle board from re-rendering too.
 const PuzzleBoard = memo(HexPuzzleWrapper);
-
-const solvedCount = (s) => s.solutions.filter(Boolean).length;
 
 const TICK_MS = 1000;
 // Ignore gaps bigger than this between ticks (e.g. the computer slept with the tab open).
@@ -313,10 +318,18 @@ function PuzzleGate({ index, difficulty, status, onPlay, onRetry }) {
   );
 }
 
-export default function HexleGame({ mode: version = "full" }) {
+/** Today's Hexle, or with `?date=` a past day's; a new day remounts the game from scratch. */
+export default function HexleGame({ mode = "full" }) {
+  const date = useSearchParams().get("date");
+  return <HexleDay key={date ?? "today"} version={mode} archiveDate={date} />;
+}
+
+function HexleDay({ version, archiveDate }) {
   const router = useRouter();
   const { count, name, path } = HEXLE_MODES[version] ?? HEXLE_MODES.full;
-  const puzzles = DAILY_PUZZLES.slice(0, count);
+  // Played from the archive (a past day): counts for stats, not streaks, and needs an account.
+  const isArchive = archiveDate !== null;
+  const { openArchive } = useArchive();
 
   // Everything date-dependent is set on mount (never during SSR, which has no local timezone).
   const [state, setState] = useState(null);
@@ -335,7 +348,8 @@ export default function HexleGame({ mode: version = "full" }) {
   const [gate, setGate] = useState(null);
 
   // Account sync: save on solve / leave, and adopt progress pulled from another device.
-  const { notifyLocalDataUpdated, localDataVersion } = useAuth();
+  const { notifyLocalDataUpdated, localDataVersion, session, authReady } = useAuth();
+  const signedIn = !!session;
   const notifyRef = useRef(notifyLocalDataUpdated);
   notifyRef.current = notifyLocalDataUpdated;
 
@@ -368,7 +382,7 @@ export default function HexleGame({ mode: version = "full" }) {
     stateRef.current = loaded;
     setState(loaded);
     setSolving(false);
-    recordCompletion(loaded); // backfill (no-op if the history already has it)
+    recordCompletion(loaded, { archive: isArchive }); // backfill (no-op if the history already has it)
     if (isDailyDone(loaded, count)) {
       setMode("review");
       setDisplayIndex(0);
@@ -377,24 +391,39 @@ export default function HexleGame({ mode: version = "full" }) {
       setMode("play");
       setDisplayIndex(currentDailyIndex(loaded, count));
     }
-  }, [count]);
+  }, [count, isArchive]);
 
   applyStateRef.current = applyState;
 
-  // ── Load today's progress ──
+  // ── Load the day's progress (today's, or the archive day's) ──
   useEffect(() => {
-    const todayKey = getTodayKey();
-    applyState(loadDailyState(todayKey));
+    if (stateRef.current) return; // loaded already; signing out later is handled by AuthContext
+    if (isArchive) {
+      // Not a past Hexle (or today's): play today's instead.
+      if (!isArchiveDate(archiveDate)) {
+        router.replace(path);
+        return;
+      }
+      if (!authReady) return;
+      // The archive is for signed-in players: show today's, with the sign-in prompt over it.
+      if (!signedIn) {
+        router.replace(path);
+        openArchive({ mode: version, month: archiveDate });
+        return;
+      }
+    }
+    const dayKey = isArchive ? archiveDate : getTodayKey();
+    applyState(loadDailyState(dayKey));
 
     // Use whatever is cached right away, and generate the rest in the background.
     const cached = {};
-    DAILY_PUZZLES.forEach((p) => {
-      const map = getCachedDailyMap(todayKey, p.id);
+    hexlePuzzlesFor(dayKey).forEach((p) => {
+      const map = getCachedDailyMap(dayKey, p.id);
       if (map) cached[p.id] = map;
     });
     setMaps(cached);
-    prefetchDailyMaps(todayKey);
-  }, [applyState]);
+    prefetchDailyMaps(dayKey);
+  }, [applyState, isArchive, archiveDate, authReady, signedIn, router, path, openArchive, version]);
 
   // ── Progress pulled from the account (played further on another device) ──
   useEffect(() => {
@@ -406,7 +435,9 @@ export default function HexleGame({ mode: version = "full" }) {
 
   // ── Make sure the displayed puzzle's map is (being) generated ──
   const dateKey = state?.date;
-  const puzzle = DAILY_PUZZLES[displayIndex];
+  const dayPuzzles = hexlePuzzlesFor(dateKey);
+  const puzzles = dayPuzzles.slice(0, count);
+  const puzzle = dayPuzzles[displayIndex];
   const mapData = maps[puzzle.id] ?? null;
 
   useEffect(() => {
@@ -525,18 +556,13 @@ export default function HexleGame({ mode: version = "full" }) {
     (selections) => {
       const index = displayIndexRef.current;
       flushRef.current?.(); // stop the clock at the exact moment of solving
-      updateState((s) => {
-        if (s.solutions[index]) return s;
-        const solutions = [...s.solutions];
-        solutions[index] = selections;
-        return { ...s, solutions, draft: null };
-      });
+      updateState((s) => markSolved(s, index, selections));
       // Finishing puzzle 3 (in either version) records the Beginner day; all 5, the full one.
-      recordCompletion(stateRef.current);
+      recordCompletion(stateRef.current, { archive: isArchive });
       setSolving(true);
       notifyRef.current?.(); // save progress (and stats, when finished) to the account
     },
-    [updateState]
+    [updateState, isArchive]
   );
 
   // Bound to the puzzle index, so a duplicate call (StrictMode) can't skip a puzzle.
@@ -570,7 +596,7 @@ export default function HexleGame({ mode: version = "full" }) {
   const initialSelections = useMemo(() => {
     const s = stateRef.current;
     if (!s) return undefined;
-    if (mode === "review") return s.solutions[displayIndex] ?? undefined;
+    if (mode === "review") return reviewBoard(s, displayIndex) ?? undefined;
     return s.draft?.index === displayIndex ? s.draft.selections : undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [boardKey]);
@@ -584,9 +610,13 @@ export default function HexleGame({ mode: version = "full" }) {
   if (!state) return null;
 
   const times = state.times.slice(0, count);
-  // After the Beginner, offer the rest of the full Hexle (it picks up at the first unsolved one).
+  // After the Beginner, offer the rest of the same day's full Hexle (it picks up at the first
+  // unsolved one).
   const isBeginner = count < HEXLE_MODES.full.count;
   const canContinue = isBeginner && !isDailyDone(state);
+  const fullPath = hexleUrl(HEXLE_MODES.full.id, isArchive ? state.date : null);
+  // A solved puzzle whose board wasn't kept (finished before the archive existed).
+  const boardMissing = mode === "review" && !!state.solutions[displayIndex] && !reviewBoard(state, displayIndex);
 
   const reviewIndex = (i) => {
     setMode("review");
@@ -626,13 +656,20 @@ export default function HexleGame({ mode: version = "full" }) {
         }
         below={
           mode === "review" ? (
-            <button
-              className="overlayButton"
-              style={{ visibility: showResults ? "hidden" : "visible" }}
-              onClick={() => setShowResults(true)}
-            >
-              Results
-            </button>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+              {boardMissing && (
+                <span style={{ fontFamily: "sans-serif", fontSize: 14, color: "#555" }}>
+                  This board wasn&apos;t saved
+                </span>
+              )}
+              <button
+                className="overlayButton"
+                style={{ visibility: showResults ? "hidden" : "visible" }}
+                onClick={() => setShowResults(true)}
+              >
+                Results
+              </button>
+            </div>
           ) : null
         }
       >
@@ -712,7 +749,10 @@ export default function HexleGame({ mode: version = "full" }) {
           onHome={() => router.push("/puzzle-select")}
           // "More puzzles" would read as more Hexle puzzles next to "Finish full Hexle".
           homeLabel={isBeginner ? "Home" : "More puzzles"}
-          onContinue={canContinue ? () => router.push(HEXLE_MODES.full.path) : null}
+          onContinue={canContinue ? () => router.push(fullPath) : null}
+          archive={isArchive}
+          onArchive={() => openArchive({ mode: version, month: state.date })}
+          onToday={() => router.push(path)}
         />
       )}
     </div>

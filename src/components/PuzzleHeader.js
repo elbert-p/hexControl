@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { FiHome, FiHelpCircle, FiBarChart2, FiUser, FiX } from "react-icons/fi";
-import GoogleSignInButton from "./GoogleSignInButton"; // Adjust the path if needed
+import { FiHome, FiHelpCircle, FiBarChart2 } from "react-icons/fi";
+import Modal from "./Modal";
+import SignInPrompt from "./SignInPrompt";
 import { useAuth } from "../context/AuthContext";
+import { useArchive } from "../context/ArchiveContext";
 import { supabase } from "../supabaseClient"; // Import supabase for sign out
 import ProfileImage from "./ProfileImage";
 import { BEGINNER_COUNT, formatTime, getHexleStats, getTodayKey } from "../app/hexle/daily";
@@ -18,6 +20,7 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
   const [storedCompleted, setStoredCompleted] = useState([]);
   const [isMobile, setIsMobile] = useState(false);
   const { session, localDataVersion } = useAuth();
+  const { openArchive } = useArchive();
 
   useEffect(() => {
     const handleResize = () => {
@@ -115,6 +118,15 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
           <button className="overlayButton" onClick={() => setOverlayType("stats")}>
             Statistics
           </button>
+          <button
+            className="overlayButton archiveButton"
+            onClick={() => {
+              setOverlayType(null);
+              openArchive();
+            }}
+          >
+            Hexle Archive
+          </button>
         </div>
         <button className="overlayLink" onClick={handleSignOut}>
           Sign out
@@ -124,25 +136,7 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
   );
 
   // When no session, use the login overlay content (Google sign in).
-  const loginOverlayContent = (
-    <div
-      style={{
-        justifyItems: "center",
-      }}>
-      <div
-        style={{
-          fontFamily: "sans-serif",
-          // lineHeight: "1.5",
-          fontSize: "18px",
-          paddingTop : "8px",
-          textAlign: "center",
-        }}
-        >
-        Save progress across devices. <br />
-      </div>
-      <GoogleSignInButton />
-    </div>
-  );
+  const loginOverlayContent = <SignInPrompt />;
 
   const titleText = title ?? (isSelectMode ? "Level Select" : `Level ${puzzleId}`);
 
@@ -203,9 +197,9 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
         <strong>Daily Hexle:</strong>{" "}
         {hexleStats && hexleStats.played > 0 ? (
           <>
-            Played&nbsp;{hexleStats.played}, Streak&nbsp;{hexleStats.currentStreak}
-            &nbsp;(Max&nbsp;{hexleStats.maxStreak}), Best&nbsp;{timeOrDash(hexleStats.bestTotal)},
-            Avg&nbsp;{timeOrDash(hexleStats.avgTotal)}
+            Played:&nbsp;{hexleStats.played}, Streak:&nbsp;{hexleStats.currentStreak}
+            &nbsp;(Max:&nbsp;{hexleStats.maxStreak}), Best time:&nbsp;{timeOrDash(hexleStats.bestTotal)},
+            Avg time:&nbsp;{timeOrDash(hexleStats.avgTotal)}
           </>
         ) : (
           "None yet - play today's!"
@@ -214,8 +208,8 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
       {/* Played and streaks are shared; the Beginner (first 3 puzzles) has its own times. */}
       {beginnerStats && beginnerStats.played > 0 && (
         <li style={{ marginTop: "15px" }}>
-          <strong>Beginner Hexle:</strong> Best&nbsp;{timeOrDash(beginnerStats.bestTotal)},
-          Avg&nbsp;{timeOrDash(beginnerStats.avgTotal)}
+          <strong>Beginner Hexle:</strong> Best time:&nbsp;{timeOrDash(beginnerStats.bestTotal)},
+          Avg time:&nbsp;{timeOrDash(beginnerStats.avgTotal)}
         </li>
       )}
     </ul>
@@ -489,102 +483,25 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
 
       {/* Overlay */}
       {overlayType && (
-        <div
-          className="overlayContainer"
-          onClick={() => toggleOverlay(overlayType)}
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: "rgba(255, 255, 255, 0)",
-            animation: "backdropFadeIn 0.3s ease forwards",
-            zIndex: 999,
-          }}
+        <Modal
+          title={overlayHeading}
+          // Same icon as the header button, so players know where to reopen this.
+          titleIcon={overlayType === "howToPlay" ? <FiHelpCircle aria-hidden="true" /> : null}
+          onClose={() => toggleOverlay(overlayType)}
+          className="headerPopup"
+          closeLabel="Close overlay"
         >
-          <div
-            className="overlayBox"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              marginInline: "10px",
-              background: "white",
-              border: "6px solid #228B22",
-              borderRadius: "10px",
-              padding: "15px 20px",
-              textAlign: "center",
-              boxShadow: "0 0 20px rgba(0, 0, 0, 0.3)",
-              animation: "popupFadeIn 0.4s ease forwards",
-              maxWidth: "450px",
-            }}
-          >
-            <h2
-              className="overlayHeading"
-              style={{
-                margin: 0,
-                marginBottom: "5px",
-                fontFamily: "sans-serif",
-                color: "#06404B",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "8px",
-              }}
-            >
-              {overlayHeading}
-              {/* Same icon as the header button, so players know where to reopen this. */}
-              {overlayType === "howToPlay" && <FiHelpCircle aria-hidden="true" />}
-            </h2>
-            {overlayContent}
-            {/* Circular Close Button */}
-            <button
-              onClick={() => toggleOverlay(overlayType)}
-              style={{
-                position: "absolute",
-                top: "-14px",
-                right: "-14px",
-                width: "30px",
-                height: "30px",
-                borderRadius: "50%",
-                backgroundColor: "#fff",       // White background
-                border: "3px solid #333",      // Dark gray border
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                cursor: "pointer",
-              }}
-              aria-label="Close overlay"
-            >
-              <FiX
-                color="#333"                // Dark gray "X"
-                style={{ strokeWidth: "4" }}// Thicker stroke for a bolder X
-              />
-            </button>
-          </div>
-        </div>
+          {overlayContent}
+        </Modal>
       )}
 
       <style jsx>{`
-        @keyframes backdropFadeIn {
-          0% {
-            background-color: rgba(255, 255, 255, 0);
-          }
-          100% {
-            background-color: rgba(255, 255, 255, 0.6);
-          }
+        :global(.overlayBox.headerPopup) {
+          max-width: 450px;
+          padding: 15px 20px;
         }
-        @keyframes popupFadeIn {
-          0% {
-            opacity: 0;
-            transform: scale(0.8);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
+        :global(.headerPopup .modalHeading) {
+          margin-bottom: 5px;
         }
       `}</style>
     </>

@@ -1,6 +1,6 @@
 // src/app/hexle/daily.js
 // Everything about the daily Hexle that isn't UI: dates, deterministic puzzle maps,
-// progress persistence, history/stats and the share text.
+// progress persistence (today's and the archive's), history/stats and the share text.
 
 import puzzles from "../puzzleData";
 import runPuzzleWorker, { verifyPuzzleMap } from "../runPuzzleWorker";
@@ -32,17 +32,47 @@ export const HEXLE_MODES = {
 /** Hexle #1 is this local date. */
 export const HEXLE_EPOCH = "2026-11-19";
 
-const STATE_KEY = "hexleDaily";
+const STATE_KEY = "hexleDaily"; // today's progress
+const ARCHIVE_KEY = "hexleArchive"; // every other day's progress
 const MAPS_KEY = "hexleMaps";
 const HISTORY_KEY = "hexleHistory";
+
+/**
+ * The puzzle definitions (generator settings, region size, color to win...) a day is played
+ * with. Every per-day lookup goes through here, so old days can later be pinned to the
+ * settings they were first played with — a list of dated entries picked from here — instead
+ * of changing whenever A–E are tweaked. For now every day uses the current A–E.
+ */
+export function hexlePuzzlesFor(dateKey) {
+  return DAILY_PUZZLES;
+}
 
 /* ─────────────────────────── dates ─────────────────────────── */
 
 const pad = (n) => String(n).padStart(2, "0");
 
+export const isDateKey = (k) => typeof k === "string" && /^\d{4}-\d{2}-\d{2}$/.test(k);
+
+/** A Date's local calendar day as YYYY-MM-DD. */
+export function toDateKey(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
 /** Local calendar date as YYYY-MM-DD (the day rolls over at local midnight). */
 export function getTodayKey(date = new Date()) {
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  return toDateKey(date);
+}
+
+/** Local midnight at the start of a date key's day. */
+export function fromDateKey(dateKey) {
+  const [y, m, d] = dateKey.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
+/** The date key `days` days after (or before, if negative) another. */
+export function addDays(dateKey, days) {
+  const date = fromDateKey(dateKey);
+  return toDateKey(new Date(date.getFullYear(), date.getMonth(), date.getDate() + days));
 }
 
 /** Whole-day index for a date key; uses UTC math so DST can't skew day differences. */
@@ -58,6 +88,18 @@ export function getHexleNumber(dateKey) {
 export function msUntilLocalMidnight(now = new Date()) {
   const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   return next.getTime() - now.getTime();
+}
+
+/** Whether a past day's Hexle can be opened from the archive: Hexle #1 up to yesterday. */
+export function isArchiveDate(dateKey, todayKey = getTodayKey()) {
+  if (!isDateKey(dateKey) || dateKey < HEXLE_EPOCH || dateKey >= todayKey) return false;
+  return toDateKey(fromDateKey(dateKey)) === dateKey; // a real calendar day (not e.g. 11-31)
+}
+
+/** Link to a day's Hexle: today's is the plain page, a past day's opens it from the archive. */
+export function hexleUrl(mode = "full", dateKey = null) {
+  const { path } = HEXLE_MODES[mode] ?? HEXLE_MODES.full;
+  return dateKey && dateKey !== getTodayKey() ? `${path}?date=${dateKey}` : path;
 }
 
 /* ─────────────────────────── formatting ─────────────────────────── */
@@ -80,6 +122,17 @@ export function formatCountdown(ms) {
   return `${pad(h)}:${pad(m)}:${pad(s)}`;
 }
 
+/** A day in words, e.g. "Wednesday, November 25" (with the year when it isn't this one). */
+export function formatHexleDate(dateKey) {
+  const date = fromDateKey(dateKey);
+  return date.toLocaleDateString(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    ...(date.getFullYear() !== new Date().getFullYear() && { year: "numeric" }),
+  });
+}
+
 /* ─────────────────────────── storage helpers ─────────────────────────── */
 
 function readJSON(key, fallback) {
@@ -100,6 +153,14 @@ function writeJSON(key, value) {
   }
 }
 
+function removeKey(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (err) {
+    console.error(`Failed to remove ${key}:`, err);
+  }
+}
+
 /* ─────────────────────────── daily maps ─────────────────────────── */
 // Lookup order: memory → this device's cache → shared Supabase cache (verified) → generate
 // locally (and upload for everyone else). Maps live in their own localStorage key, written
@@ -113,7 +174,12 @@ const pendingMaps = {}; // `${date}:${id}` -> { promise, generating, listeners }
 const badRemote = new Set(); // remote rows that failed verification this session
 
 const seedFor = (dateKey, id) => `hexle:${dateKey}:${id}`;
-const puzzleFor = (id) => DAILY_PUZZLES.find((p) => p.id === id);
+const puzzleFor = (dateKey, id) => hexlePuzzlesFor(dateKey).find((p) => p.id === id);
+
+/** Which generator version a day's puzzle `index` comes from (shared-cache key, board stamp). */
+export function mapVersion(dateKey, index) {
+  return genVersion(hexlePuzzlesFor(dateKey)[index]?.generationSettings);
+}
 
 function readStoredMaps(dateKey) {
   const stored = readJSON(MAPS_KEY, null);
@@ -135,7 +201,7 @@ export function getCachedDailyMap(dateKey, id) {
 
 function cacheMap(dateKey, id, entry) {
   memoryMaps[`${dateKey}:${id}`] = entry;
-  // Only today's puzzles are kept on the device; upcoming ones live in Supabase.
+  // Only today's puzzles are kept on the device; other days' live in Supabase.
   if (dateKey !== getTodayKey()) return;
   const stored = readStoredMaps(dateKey);
   writeJSON(MAPS_KEY, {
@@ -151,7 +217,7 @@ async function fetchVerifiedRemote(dateKey, id, version) {
   if (badRemote.has(key)) return null;
   const remote = await fetchRemoteMap(dateKey, id, version);
   if (!remote) return null;
-  const settings = puzzleFor(id).generationSettings;
+  const settings = puzzleFor(dateKey, id).generationSettings;
   if (await verifyPuzzleMap(settings, seedFor(dateKey, id), remote.map, remote.attempt)) return remote;
   console.warn(`[hexle] Ignoring invalid shared map for ${key}`);
   badRemote.add(key);
@@ -159,7 +225,7 @@ async function fetchVerifiedRemote(dateKey, id, version) {
 }
 
 async function resolveMap(dateKey, id, entry) {
-  const settings = puzzleFor(id).generationSettings;
+  const settings = puzzleFor(dateKey, id).generationSettings;
   const version = genVersion(settings);
 
   const remote = await fetchVerifiedRemote(dateKey, id, version);
@@ -229,7 +295,7 @@ export function getDailyMap(dateKey, id, { onGenerating } = {}) {
 
 /** Kick off loading of every puzzle for the day (no-op for ones already cached). */
 export function prefetchDailyMaps(dateKey) {
-  DAILY_PUZZLE_IDS.forEach((id) => {
+  hexlePuzzlesFor(dateKey).forEach(({ id }) => {
     getDailyMap(dateKey, id).catch((err) => console.error(`Hexle ${id} generation failed:`, err));
   });
 }
@@ -252,7 +318,7 @@ async function prefetchUpcoming(days) {
   if (!status) return; // shared cache unavailable: don't spend CPU on future days
 
   for (const dateKey of dates) {
-    for (const puzzle of DAILY_PUZZLES) {
+    for (const puzzle of hexlePuzzlesFor(dateKey)) {
       if (!isRemoteAvailable()) return;
       const version = genVersion(puzzle.generationSettings);
       const row = status.get(`${dateKey}:${puzzle.id}:${version}`);
@@ -295,7 +361,12 @@ export function startUpcomingPrefetch({ days = 7, delayMs = 4000 } = {}) {
 }
 
 /* ─────────────────────────── progress state ─────────────────────────── */
-// { date, times: [ms × 5], solutions: [selections | null × 5], draft: { index, selections } | null }
+// One state per day: { date, times: [ms × 5], solutions: [board | null × 5],
+//   draft: { index, selections } | null, gen: [map version | null × 5] }.
+// A board is a solved puzzle's regions (`[]` when it was solved before boards were kept) and
+// `gen` the generator version its map came from. Today's state has its own small slot
+// (written every clock tick); every other day's — archive games, and finished days kept for
+// review — lives in the archive, { [date]: state }.
 
 export function emptyDailyState(dateKey) {
   return {
@@ -303,20 +374,21 @@ export function emptyDailyState(dateKey) {
     times: Array(DAILY_COUNT).fill(0),
     solutions: Array(DAILY_COUNT).fill(null),
     draft: null,
+    gen: Array(DAILY_COUNT).fill(null),
   };
 }
 
-export function loadDailyState(dateKey) {
-  const stored = readJSON(STATE_KEY, null);
-  if (!stored || stored.date !== dateKey) return emptyDailyState(dateKey);
-  return { ...emptyDailyState(dateKey), ...stored };
-}
-
-export function saveDailyState(state) {
-  writeJSON(STATE_KEY, state);
+/** A stored state with any missing fields filled in, or null if it isn't one. */
+function cleanDaily(daily) {
+  if (!daily || !isDateKey(daily.date) || !Array.isArray(daily.times) || !Array.isArray(daily.solutions)) {
+    return null;
+  }
+  return { ...emptyDailyState(daily.date), ...daily };
 }
 
 export const totalTime = (times) => times.reduce((sum, t) => sum + (t || 0), 0);
+export const solvedCount = (state) => state.solutions.filter(Boolean).length;
+const boardCount = (state) => state.solutions.filter((b) => Array.isArray(b) && b.length > 0).length;
 /** Whether the first `count` puzzles are solved (all of them by default). */
 export const isDailyDone = (state, count = DAILY_COUNT) =>
   state.solutions.slice(0, count).every(Boolean);
@@ -326,34 +398,149 @@ export const currentDailyIndex = (state, count = DAILY_COUNT) =>
 export const hasStartedDaily = (state) =>
   totalTime(state.times) > 0 || state.solutions.some(Boolean);
 
+/** How far one version (the first `count` puzzles) of a day's progress got. */
+export function versionProgress(state, count) {
+  const times = state.times.slice(0, count);
+  const solved = state.solutions.slice(0, count).filter(Boolean).length;
+  return {
+    done: solved === count,
+    started: totalTime(times) > 0 || solved > 0,
+    solved,
+    total: totalTime(times),
+  };
+}
+
 /** How many puzzles the longest finished version covers: 5 (full), 3 (Beginner) or 0. */
-function finishedCount(state) {
+export function finishedCount(state) {
   const counts = Object.values(HEXLE_MODES).map((m) => m.count).sort((a, b) => b - a);
   return counts.find((count) => isDailyDone(state, count)) ?? 0;
 }
 
+/**
+ * The progress worth keeping: the newer day, else more puzzles solved, else more boards
+ * saved, else more time played.
+ */
+export function pickHexleDaily(a, b) {
+  const x = cleanDaily(a);
+  const y = cleanDaily(b);
+  if (!x || !y) return x || y;
+  if (x.date !== y.date) return x.date > y.date ? x : y;
+  if (solvedCount(x) !== solvedCount(y)) return solvedCount(x) > solvedCount(y) ? x : y;
+  if (boardCount(x) !== boardCount(y)) return boardCount(x) > boardCount(y) ? x : y;
+  return totalTime(x.times) >= totalTime(y.times) ? x : y;
+}
+
+function readArchive() {
+  const archive = readJSON(ARCHIVE_KEY, {});
+  return archive && typeof archive === "object" && !Array.isArray(archive) ? archive : {};
+}
+
+/**
+ * Keep the slot for today only: a day left in it from before midnight (unfinished, or
+ * finished and kept for review) moves into the archive. Returns today's stored state, if any.
+ */
+function settleDailySlot(todayKey) {
+  const slot = cleanDaily(readJSON(STATE_KEY, null));
+  if (!slot || slot.date === todayKey) return slot;
+  if (hasStartedDaily(slot)) {
+    const archive = readArchive();
+    archive[slot.date] = pickHexleDaily(archive[slot.date], slot);
+    writeJSON(ARCHIVE_KEY, archive);
+  }
+  removeKey(STATE_KEY);
+  return null;
+}
+
+/** A day's state from what's stored for it (if anything), with its history filled in. */
+function stateFor(dateKey, stored, history) {
+  const state = cleanDaily(stored);
+  return withHistoryResults(state?.date === dateKey ? state : emptyDailyState(dateKey), history);
+}
+
+/** A day's progress: today's from its slot, any other day's from the archive. */
+export function loadDailyState(dateKey) {
+  const todayKey = getTodayKey();
+  const slot = settleDailySlot(todayKey);
+  return stateFor(dateKey, dateKey === todayKey ? slot : readArchive()[dateKey], loadHistory());
+}
+
+export function saveDailyState(state) {
+  const todayKey = getTodayKey();
+  settleDailySlot(todayKey);
+  if (state.date === todayKey) writeJSON(STATE_KEY, state);
+  else writeJSON(ARCHIVE_KEY, { ...readArchive(), [state.date]: state });
+}
+
+/** `state` with puzzle `index` solved as `board`, noting which map version it was solved on. */
+export function markSolved(state, index, board) {
+  if (state.solutions[index]) return state;
+  const solutions = [...state.solutions];
+  solutions[index] = board;
+  const gen = [...(state.gen ?? [])];
+  gen[index] = mapVersion(state.date, index);
+  return { ...state, solutions, gen, draft: null };
+}
+
+/**
+ * A solved puzzle's board, if it can be shown on its map: null when it wasn't saved (solved
+ * before boards were kept) or was solved on a map the day's settings no longer generate.
+ */
+export function reviewBoard(state, index) {
+  const board = state.solutions[index];
+  if (!Array.isArray(board) || board.length === 0) return null;
+  const gen = state.gen?.[index];
+  return gen && gen !== mapVersion(state.date, index) ? null : board;
+}
+
 /* ─────────────────────────── history & stats ─────────────────────────── */
-// { [dateKey]: { total, times: [ms × 3 or 5] } }, one entry per day with at least the Beginner
-// puzzles finished. `times` covers the longest finished version, so a day finished in Beginner
-// and then in full is upgraded in place and never counts twice.
+// { [dateKey]: { total, times: [ms × 3 or 5], archive?: true } }, one entry per day with at
+// least the Beginner puzzles finished. `times` covers the longest finished version, so a day
+// finished in Beginner and then in full is upgraded in place and never counts twice.
+// `archive` marks a day only ever finished from the archive (after its day): it counts for
+// everything but streaks.
 
 export function loadHistory() {
   return readJSON(HISTORY_KEY, {});
 }
 
 const entryLength = (entry) => (Array.isArray(entry?.times) ? entry.times.length : 0);
+const historyEntry = ({ total, times }, late) => ({ total, times, ...(late && { archive: true }) });
+
+/**
+ * Days finished before boards were kept (or on a device whose boards haven't synced) only
+ * have their times in the history: mark those puzzles solved with an empty board, so the day
+ * opens as finished (and a day with only the Beginner finished continues at puzzle 4).
+ */
+function withHistoryResults(state, history) {
+  const entry = history[state.date];
+  const count = Math.min(entryLength(entry), DAILY_COUNT);
+  if (state.solutions.slice(0, count).every(Boolean)) return state;
+  const solutions = [...state.solutions];
+  const times = [...state.times];
+  for (let i = 0; i < count; i++) {
+    if (!solutions[i]) {
+      solutions[i] = [];
+      times[i] = Number.isFinite(entry.times[i]) ? entry.times[i] : 0;
+    }
+  }
+  const draft = state.draft && state.draft.index < count ? null : state.draft;
+  return { ...state, solutions, times, draft };
+}
 
 /**
  * Record a day's progress in the history once a version is finished. Idempotent: the first
  * result for a version wins, and finishing a longer version replaces a shorter one. Solved
- * puzzles never gain time, so the first times are the same either way.
+ * puzzles never gain time, so the first times are the same either way. `archive`: finished
+ * from the archive, so it doesn't count toward streaks (unless a version of it already did).
  */
-export function recordCompletion(state) {
+export function recordCompletion(state, { archive = false } = {}) {
   const history = loadHistory();
   const count = finishedCount(state);
-  if (count > entryLength(history[state.date])) {
+  const existing = history[state.date];
+  if (count > entryLength(existing)) {
     const times = state.times.slice(0, count);
-    history[state.date] = { total: totalTime(times), times };
+    const late = archive && (!existing || existing.archive === true);
+    history[state.date] = historyEntry({ total: totalTime(times), times }, late);
     writeJSON(HISTORY_KEY, history);
   }
   return history;
@@ -363,47 +550,46 @@ const average = (arr) => (arr.length ? arr.reduce((a, b) => a + b, 0) / arr.leng
 const minimum = (arr) => (arr.length ? Math.min(...arr) : null);
 
 /**
- * Stats for the version covering the first `count` puzzles. Played and streaks are shared by
- * both versions (any day with at least the Beginner finished); total times only count days
- * where this version was finished; per-puzzle averages use every day that puzzle was solved.
+ * Stats for the version covering the first `count` puzzles, as seen from the results of
+ * `dateKey` (today's, or an archive day's). Played and streaks are shared by both versions
+ * (any day with at least the Beginner finished); streaks only count days finished on the day
+ * itself, back from today. Total times only count days where this version was finished;
+ * per-puzzle averages use every day that puzzle was solved.
  */
-export function getHexleStats(todayKey, count = DAILY_COUNT) {
+export function getHexleStats(dateKey = getTodayKey(), count = DAILY_COUNT) {
   const history = loadHistory();
   const dates = Object.keys(history).filter(
-    (k) =>
-      /^\d{4}-\d{2}-\d{2}$/.test(k) &&
-      Number.isFinite(history[k]?.total) &&
-      entryLength(history[k]) >= BEGINNER_COUNT
+    (k) => isDateKey(k) && Number.isFinite(history[k]?.total) && entryLength(history[k]) >= BEGINNER_COUNT
   );
-  const days = new Set(dates.map(dayIndex));
-  const today = dayIndex(todayKey);
+  const streakDays = new Set(dates.filter((k) => !history[k].archive).map(dayIndex));
+  const today = dayIndex(getTodayKey());
 
   // Like Wordle, a streak stays alive until a full day is missed.
   let currentStreak = 0;
-  const streakEnd = days.has(today) ? today : today - 1;
-  while (days.has(streakEnd - currentStreak)) currentStreak++;
+  const streakEnd = streakDays.has(today) ? today : today - 1;
+  while (streakDays.has(streakEnd - currentStreak)) currentStreak++;
 
   let maxStreak = 0;
   let run = 0;
   let prev = null;
-  [...days].sort((a, b) => a - b).forEach((d) => {
+  [...streakDays].sort((a, b) => a - b).forEach((d) => {
     run = prev !== null && d === prev + 1 ? run + 1 : 1;
     maxStreak = Math.max(maxStreak, run);
     prev = d;
   });
 
   const entries = dates.map((k) => history[k]);
-  const prevEntries = dates.filter((k) => k !== todayKey).map((k) => history[k]);
+  const otherEntries = dates.filter((k) => k !== dateKey).map((k) => history[k]);
   const perPuzzle = (list, i) => list.map((e) => e.times?.[i]).filter(Number.isFinite);
 
   // This version's total for each day it was finished (a full day's first 3 count for Beginner).
   const versionTotals = (list) =>
     list.filter((e) => entryLength(e) >= count).map((e) => totalTime(e.times.slice(0, count)));
   const totals = versionTotals(entries);
-  const prevTotals = versionTotals(prevEntries);
-  const todayEntry = history[todayKey] ?? null;
-  const todayTotal = entryLength(todayEntry) >= count ? totalTime(todayEntry.times.slice(0, count)) : null;
-  const puzzleIndexes = DAILY_PUZZLE_IDS.slice(0, count).map((_, i) => i);
+  const otherTotals = versionTotals(otherEntries);
+  const dayEntry = history[dateKey] ?? null;
+  const dayTotal = entryLength(dayEntry) >= count ? totalTime(dayEntry.times.slice(0, count)) : null;
+  const puzzleIndexes = Array.from({ length: count }, (_, i) => i);
 
   return {
     played: dates.length,
@@ -413,10 +599,36 @@ export function getHexleStats(todayKey, count = DAILY_COUNT) {
     bestTotal: minimum(totals),
     avgPerPuzzle: puzzleIndexes.map((i) => average(perPuzzle(entries, i))),
     bestPerPuzzle: puzzleIndexes.map((i) => minimum(perPuzzle(entries, i))),
-    // Averages *before* today, for the "vs your average" comparison.
-    prevAvgPerPuzzle: puzzleIndexes.map((i) => average(perPuzzle(prevEntries, i))),
-    isPersonalBest: todayTotal !== null && prevTotals.length > 0 && todayTotal < Math.min(...prevTotals),
+    // Averages over every *other* day, for the "vs your average" comparison.
+    prevAvgPerPuzzle: puzzleIndexes.map((i) => average(perPuzzle(otherEntries, i))),
+    isPersonalBest: dayTotal !== null && otherTotals.length > 0 && dayTotal < Math.min(...otherTotals),
   };
+}
+
+/* ─────────────────────────── archive calendar ─────────────────────────── */
+
+/**
+ * Every Hexle day from #1 to today, oldest first: how far each version got, and `finished`,
+ * the longest version finished (5, 3 or 0).
+ */
+export function getArchiveDays() {
+  const todayKey = getTodayKey();
+  const slot = settleDailySlot(todayKey);
+  const archive = readArchive();
+  const history = loadHistory();
+  const days = [];
+  for (let date = HEXLE_EPOCH; date <= todayKey; date = addDays(date, 1)) {
+    const state = stateFor(date, date === todayKey ? slot : archive[date], history);
+    days.push({
+      date,
+      number: getHexleNumber(date),
+      isToday: date === todayKey,
+      finished: finishedCount(state),
+      full: versionProgress(state, DAILY_COUNT),
+      beginner: versionProgress(state, BEGINNER_COUNT),
+    });
+  }
+  return days;
 }
 
 /* ─────────────────────────── sharing ─────────────────────────── */
@@ -431,67 +643,81 @@ const DIFFICULTY_EMOJI = {
 
 /** Share text for the puzzles in `times` (all 5, or the Beginner's first 3). */
 export function buildShareText(dateKey, times, url, name = HEXLE_MODES.full.name) {
+  const dayPuzzles = hexlePuzzlesFor(dateKey);
   const lines = [`${name} #${getHexleNumber(dateKey)} ⏱️ ${formatTime(totalTime(times))}`];
   times.forEach((t, i) => {
-    lines.push(`${DIFFICULTY_EMOJI[DAILY_PUZZLES[i]?.difficulty] ?? "⬜"} ${formatTime(t)}`);
+    lines.push(`${DIFFICULTY_EMOJI[dayPuzzles[i]?.difficulty] ?? "⬜"} ${formatTime(t)}`);
   });
   if (url) lines.push(url);
   return lines.join("\n");
 }
 
 /* ─────────────────────────── account sync helpers ─────────────────────────── */
-// Everything the account stores about the Hexle: completed-day history + today's progress.
+// Everything the account stores about the Hexle: completed-day history, today's progress and
+// the archive (every other day's progress).
 
-export const HEXLE_STORAGE_KEYS = [HISTORY_KEY, STATE_KEY];
-
-const isDateKey = (k) => /^\d{4}-\d{2}-\d{2}$/.test(k);
+export const HEXLE_STORAGE_KEYS = [HISTORY_KEY, STATE_KEY, ARCHIVE_KEY];
 
 function cleanHistory(history) {
   const out = {};
   if (!history || typeof history !== "object") return out;
   Object.entries(history).forEach(([date, entry]) => {
     if (isDateKey(date) && Number.isFinite(entry?.total) && Array.isArray(entry.times)) {
-      out[date] = { total: entry.total, times: entry.times.slice(0, DAILY_COUNT) };
+      out[date] = historyEntry({ total: entry.total, times: entry.times.slice(0, DAILY_COUNT) }, entry.archive === true);
     }
   });
   return out;
 }
 
-function cleanDaily(daily) {
-  if (!daily || !isDateKey(daily.date) || !Array.isArray(daily.times) || !Array.isArray(daily.solutions)) {
-    return null;
-  }
-  return { ...emptyDailyState(daily.date), ...daily };
-}
-
 /**
  * Union of two histories. For a day in both, the longer entry wins (full beats Beginner),
- * else `primary`.
+ * else `primary`; the day stays a streak day if either side finished it on the day itself.
  */
 export function mergeHexleHistory(primary, secondary) {
   const merged = cleanHistory(secondary);
   Object.entries(cleanHistory(primary)).forEach(([date, entry]) => {
-    if (entryLength(entry) >= entryLength(merged[date])) merged[date] = entry;
+    const other = merged[date];
+    const longer = entryLength(entry) >= entryLength(other) ? entry : other;
+    merged[date] = historyEntry(longer, entry.archive && (!other || other.archive));
   });
   return merged;
 }
 
-/** The progress worth keeping: the newer day, else more puzzles solved, else more time played. */
-export function pickHexleDaily(a, b) {
-  const x = cleanDaily(a);
-  const y = cleanDaily(b);
-  if (!x || !y) return x || y;
-  if (x.date !== y.date) return x.date > y.date ? x : y;
-  const solved = (s) => s.solutions.filter(Boolean).length;
-  if (solved(x) !== solved(y)) return solved(x) > solved(y) ? x : y;
-  return totalTime(x.times) >= totalTime(y.times) ? x : y;
+/**
+ * Merge two sides' progress ({ daily, archive }), keeping every day either has (the
+ * further-along state wins, else `primary`'s). `daily` is the newest day — what the account's
+ * hexle_daily column has always held — and `archive` every other day.
+ */
+export function mergeHexleProgress(primary, secondary) {
+  const days = {};
+  const add = (raw) => {
+    const state = cleanDaily(raw);
+    if (state && hasStartedDaily(state)) days[state.date] = pickHexleDaily(days[state.date], state);
+  };
+  [primary, secondary].forEach(({ daily, archive }) => {
+    add(daily);
+    if (archive && typeof archive === "object") Object.values(archive).forEach(add);
+  });
+  const newest = pickHexleDaily(primary.daily, secondary.daily);
+  const daily = newest ? days[newest.date] ?? newest : null;
+  if (daily) delete days[daily.date];
+  return { daily, archive: days };
+}
+
+/** How this device stores merged progress: today's in its slot, every other day in the archive. */
+export function deviceProgress({ daily, archive }, todayKey = getTodayKey()) {
+  if (!daily || daily.date === todayKey) return { daily, archive };
+  if (!hasStartedDaily(daily)) return { daily: null, archive };
+  return { daily: null, archive: { ...archive, [daily.date]: pickHexleDaily(archive[daily.date], daily) } };
 }
 
 export function readLocalHexle() {
-  return { history: loadHistory(), daily: readJSON(STATE_KEY, null) };
+  settleDailySlot(getTodayKey());
+  return { history: loadHistory(), daily: readJSON(STATE_KEY, null), archive: readArchive() };
 }
 
-export function writeLocalHexle({ history, daily }) {
+export function writeLocalHexle({ history, daily, archive }) {
   if (history) writeJSON(HISTORY_KEY, history);
   if (daily) writeJSON(STATE_KEY, daily);
+  if (archive) writeJSON(ARCHIVE_KEY, archive);
 }

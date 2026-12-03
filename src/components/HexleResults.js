@@ -2,14 +2,21 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { FiShare2, FiX } from "react-icons/fi";
+import { FiArchive, FiChevronRight, FiShare2 } from "react-icons/fi";
 import HexIcon from "./HexIcon";
-import { HEXLE_FULL_COLOR, HEXLE_FULL_HOVER, difficultyColor } from "../app/difficultyStyles";
+import Modal from "./Modal";
+import {
+  HEXLE_FULL_COLOR,
+  HEXLE_FULL_HOVER,
+  difficultyColor,
+} from "../app/difficultyStyles";
 import {
   buildShareText,
   formatCountdown,
+  formatHexleDate,
   formatTime,
   getHexleNumber,
+  getTodayKey,
   msUntilLocalMidnight,
   totalTime,
 } from "../app/hexle/daily";
@@ -34,7 +41,9 @@ async function copyText(text) {
 /**
  * Wordle-style end-of-gauntlet popup: total time, stats, per-puzzle times,
  * next-Hexle countdown and a share button. `puzzles`/`times` are the version's puzzles
- * (all 5, or the Beginner's first 3); `onContinue` adds a "Finish full Hexle" button.
+ * (all 5, or the Beginner's first 3); `onContinue` adds a "Finish full Hexle" button and
+ * `onArchive` opens the archive. For a past day (`archive`), the date is shown and the
+ * countdown is swapped for a way back to today's Hexle (`onToday`).
  */
 export default function HexleResults({
   dateKey,
@@ -48,18 +57,20 @@ export default function HexleResults({
   onHome,
   homeLabel = "More puzzles",
   onContinue,
+  onArchive,
+  archive = false,
+  onToday,
 }) {
   const [remaining, setRemaining] = useState(() => msUntilLocalMidnight());
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
+    if (archive) return; // no countdown on a past day
     const id = setInterval(() => setRemaining(msUntilLocalMidnight()), 1000);
-    return () => {
-      clearInterval(id);
-      clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+    return () => clearInterval(id);
+  }, [archive]);
+  useEffect(() => () => clearTimeout(toastTimerRef.current), []);
 
   const showToast = (message) => {
     setToast(message);
@@ -101,110 +112,124 @@ export default function HexleResults({
 
   return (
     <>
-      <div className="overlayContainer hexleBackdrop" onClick={onClose}>
-        <div className="overlayBox hexleBox" onClick={(e) => e.stopPropagation()}>
-          <div className="hexleScroll">
-            <h2 className="hexleTitle">
-              {name} #{getHexleNumber(dateKey)}
-            </h2>
-            <div className="hexleTotal">{formatTime(total)}</div>
-            {stats.isPersonalBest && <div className="hexleBest">★ Personal best!</div>}
+      <Modal onClose={onClose} className="hexleBox" closeLabel="Close results">
+        <div className="hexleScroll">
+          <h2 className="hexleTitle">
+            {name} #{getHexleNumber(dateKey)}
+          </h2>
+          {archive && <div className="hexleDate">{formatHexleDate(dateKey)}</div>}
+          <div className="hexleTotal">{formatTime(total)}</div>
+          {stats.isPersonalBest && <div className="hexleBest">★ Personal best!</div>}
 
-            <h3 className="hexleSection">Statistics</h3>
-            <div className="hexleStats">
-              {statTiles.map(({ label, value }) => (
-                <div className="hexleStat" key={label}>
-                  <div className="hexleStatValue">{value}</div>
-                  <div className="hexleStatLabel">{label}</div>
-                </div>
-              ))}
-            </div>
+          <h3 className="hexleSection">Statistics</h3>
+          <div className="hexleStats">
+            {statTiles.map(({ label, value }) => (
+              <div className="hexleStat" key={label}>
+                <div className="hexleStatValue">{value}</div>
+                <div className="hexleStatLabel">{label}</div>
+              </div>
+            ))}
+          </div>
 
-            <h3 className="hexleSection">Today&apos;s Times</h3>
-            <div className="hexleRows">
-              {puzzles.map((puzzle, i) => {
-                const color = difficultyColor(puzzle.difficulty);
-                const avg = stats.prevAvgPerPuzzle[i];
-                const diff = avg == null ? null : times[i] - avg;
-                const showDiff = diff !== null && Math.abs(diff) >= 1000;
-                return (
-                  <button
-                    key={puzzle.id}
-                    className="hexleRow"
-                    onClick={() => onReview(i)}
-                    aria-label={`Review puzzle ${i + 1}`}
-                  >
-                    <HexIcon text={i + 1} color={color} size={28} fontSize="48" />
-                    <span className="hexleBarTrack">
-                      <span
-                        className="hexleBar"
-                        style={{
-                          width: `${Math.max(8, (times[i] / slowest) * 100)}%`,
-                          backgroundColor: color,
-                        }}
-                      />
+          <h3 className="hexleSection">{archive ? "Times" : "Today's Times"}</h3>
+          <div className="hexleRows">
+            {puzzles.map((puzzle, i) => {
+              const color = difficultyColor(puzzle.difficulty);
+              const avg = stats.prevAvgPerPuzzle[i];
+              const diff = avg == null ? null : times[i] - avg;
+              const showDiff = diff !== null && Math.abs(diff) >= 1000;
+              return (
+                <button
+                  key={puzzle.id}
+                  className="hexleRow"
+                  onClick={() => onReview(i)}
+                  aria-label={`Review puzzle ${i + 1}`}
+                >
+                  <HexIcon text={i + 1} color={color} size={28} fontSize="48" />
+                  <span className="hexleBarTrack">
+                    <span
+                      className="hexleBar"
+                      style={{
+                        width: `${Math.max(8, (times[i] / slowest) * 100)}%`,
+                        backgroundColor: color,
+                      }}
+                    />
+                  </span>
+                  <span className="hexleRowTime">{formatTime(times[i])}</span>
+                  {hasHistoryAvg && (
+                    <span
+                      className="hexleRowDiff"
+                      style={{ color: diff < 0 ? "#228B22" : "#c0392b" }}
+                      title="Compared with your average"
+                    >
+                      {showDiff ? `${diff < 0 ? "-" : "+"}${formatTime(Math.abs(diff))}` : ""}
                     </span>
-                    <span className="hexleRowTime">{formatTime(times[i])}</span>
-                    {hasHistoryAvg && (
-                      <span
-                        className="hexleRowDiff"
-                        style={{ color: diff < 0 ? "#228B22" : "#c0392b" }}
-                        title="Compared with your average"
-                      >
-                        {showDiff ? `${diff < 0 ? "-" : "+"}${formatTime(Math.abs(diff))}` : ""}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            {hasHistoryAvg && <div className="hexleHint">+/- vs. your average</div>}
+                  )}
+                </button>
+              );
+            })}
+          </div>
+          {hasHistoryAvg && <div className="hexleHint">+/- vs. your average</div>}
 
-            <div className="hexleFooter">
+          <div className="hexleFooter">
+            {archive ? (
+              // A past day has no countdown: in its place, a way to today's Hexle.
+              <button className="hexleNext hexleToday" onClick={onToday}>
+                <div className="hexleNextLabel">Today&apos;s Hexle</div>
+                <div className="hexleNextTime">
+                  Play #{getHexleNumber(getTodayKey())}
+                  <FiChevronRight style={{ verticalAlign: "middle", marginLeft: 2 }} />
+                </div>
+              </button>
+            ) : (
               <div className="hexleNext">
                 <div className="hexleNextLabel">Next Hexle</div>
                 <div className="hexleNextTime">
                   {remaining > 0 ? formatCountdown(remaining) : "Ready!"}
                 </div>
               </div>
-              <div className="hexleDivider" />
-              <button className="overlayButton hexleShare" onClick={handleShare}>
-                Share <FiShare2 style={{ verticalAlign: "middle", marginLeft: 6 }} />
-              </button>
-            </div>
+            )}
+            <div className="hexleDivider" />
+            <button className="overlayButton hexleShare" onClick={handleShare}>
+              Share <FiShare2 style={{ verticalAlign: "middle", marginLeft: 6 }} />
+            </button>
+          </div>
 
-            <div className={`overlayActions hexleActions ${onContinue ? "" : "inlineLink"}`}>
-              <div className="overlayButtons">
-                <button className="overlayButton" onClick={onHome}>
-                  {homeLabel}
+          {/* Next to "Finish full Hexle" the archive is a secondary link; otherwise a button. */}
+          <div className="overlayActions hexleActions">
+            <div className="overlayButtons">
+              <button className="overlayButton" onClick={onHome}>
+                {homeLabel}
+              </button>
+              {onContinue ? (
+                <button className="overlayButton hexleFull" onClick={onContinue}>
+                  Finish full Hexle
                 </button>
-                {onContinue && (
-                  <button className="overlayButton hexleFull" onClick={onContinue}>
-                    Finish full Hexle
-                  </button>
-                )}
-              </div>
+              ) : (
+                <button className="overlayButton archiveButton" onClick={onArchive}>
+                  <FiArchive style={{ verticalAlign: "middle", marginRight: 8 }} />
+                  Archive
+                </button>
+              )}
+            </div>
+            <div className="hexleLinks">
               <button className="overlayLink" onClick={() => onReview(null)}>
                 Review
               </button>
+              {onContinue && (
+                <button className="overlayLink" onClick={onArchive}>
+                  Hexle Archive
+                </button>
+              )}
             </div>
           </div>
-
-          {/* Circular close button (matches the header popups) */}
-          <button className="hexleClose" onClick={onClose} aria-label="Close results">
-            <FiX color="#333" style={{ strokeWidth: "4" }} />
-          </button>
         </div>
-      </div>
+      </Modal>
 
       {toast && <div className="hexleToast">{toast}</div>}
 
       <style jsx>{`
-        .hexleBackdrop {
-          position: fixed;
-        }
-        .hexleBox {
-          position: relative;
+        :global(.overlayBox.hexleBox) {
           box-sizing: border-box;
           /* leave room for the close button that sits 14px outside the card */
           width: min(440px, calc(100vw - 40px));
@@ -221,6 +246,12 @@ export default function HexleResults({
           font-family: sans-serif;
           color: #06404b;
           font-size: 22px;
+        }
+        .hexleDate {
+          margin-top: 4px;
+          font-family: sans-serif;
+          font-size: 14px;
+          color: #555;
         }
         .hexleTotal {
           font-family: sans-serif;
@@ -370,23 +401,24 @@ export default function HexleResults({
         .hexleFull:hover {
           background-color: ${HEXLE_FULL_HOVER};
         }
+        .hexleToday {
+          padding: 4px 0;
+          border: none;
+          border-radius: 10px;
+          background: none;
+          cursor: pointer;
+          font: inherit;
+        }
+        .hexleToday:hover {
+          background: #eef6f8;
+        }
+        .hexleLinks {
+          display: flex;
+          justify-content: center;
+          gap: 4px;
+        }
         .hexleActions {
           margin: 18px auto 4px;
-        }
-        .hexleClose {
-          position: absolute;
-          top: -14px;
-          right: -14px;
-          width: 30px;
-          height: 30px;
-          border-radius: 50%;
-          background-color: #fff;
-          border: 3px solid #333;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          padding: 0;
         }
         .hexleToast {
           position: fixed;

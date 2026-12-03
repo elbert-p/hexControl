@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next';
 import { PuzzleProvider } from "../context/puzzleContext";
 import { AuthProvider } from "../context/AuthContext";
+import { ArchiveProvider } from "../context/ArchiveContext";
 
 import './globals.css';
 
@@ -32,7 +33,7 @@ export default function RootLayout({ children }) {
       <body style={{ margin: 0, padding: 0 }}>
         <AuthProvider>
           <PuzzleProvider>
-            {children}
+            <ArchiveProvider>{children}</ArchiveProvider>
           </PuzzleProvider>
         </AuthProvider>
         <Analytics />

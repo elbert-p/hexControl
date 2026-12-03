@@ -186,3 +186,31 @@ body {
 .overlayLink:hover {
   color: #0b6e80;
 }
+
+/* ── Modal (components/Modal.js): an .overlayBox with a round close button in its corner ── */
+.modalBox {
+  position: relative;
+  margin-inline: 10px;
+}
+.modalHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #06404b;
+}
+.overlayClose {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 3px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}

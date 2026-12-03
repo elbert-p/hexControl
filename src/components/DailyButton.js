@@ -3,44 +3,41 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FiCalendar, FiCheckCircle } from "react-icons/fi";
+import { FiArchive, FiCalendar, FiCheckCircle } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
-import { HEXLE_FULL_COLOR, HEXLE_FULL_HOVER } from "../app/difficultyStyles";
+import { useArchive } from "../context/ArchiveContext";
+import {
+  HEXLE_ARCHIVE_COLOR,
+  HEXLE_ARCHIVE_HOVER,
+  HEXLE_BEGINNER_COLOR,
+  HEXLE_BEGINNER_HOVER,
+  HEXLE_FULL_COLOR,
+  HEXLE_FULL_HOVER,
+} from "../app/difficultyStyles";
 import {
   BEGINNER_COUNT,
   DAILY_COUNT,
   HEXLE_MODES,
   formatTime,
+  getArchiveDays,
   getHexleNumber,
   getHexleStats,
   getTodayKey,
-  isDailyDone,
   loadDailyState,
   prefetchDailyMaps,
   recordCompletion,
-  totalTime,
+  versionProgress,
 } from "../app/hexle/daily";
 
-/** Status of one Hexle version (the first `count` puzzles of today's shared progress). */
-function versionInfo(state, count) {
-  const times = state.times.slice(0, count);
-  const solved = state.solutions.slice(0, count).filter(Boolean).length;
-  return {
-    done: isDailyDone(state, count),
-    started: totalTime(times) > 0 || solved > 0,
-    solved,
-    total: totalTime(times),
-  };
-}
-
 /**
- * Level Select banners for today's Hexle: the full gauntlet (orange), plus a smaller, green
- * Beginner banner (its first 3 puzzles) until the full one is done. Each goes play → continue
- * → complete.
+ * Level Select banners for today's Hexle: the full gauntlet (orange), plus a smaller second
+ * banner: the green Beginner (its first 3 puzzles) until the full one is done, then the
+ * purple Hexle Archive. The daily ones go play → continue → complete.
  */
 export default function DailyButton() {
   const router = useRouter();
-  const { localDataVersion } = useAuth();
+  const { localDataVersion, session, authReady } = useAuth();
+  const { openArchive } = useArchive();
   const [info, setInfo] = useState(null);
 
   useEffect(() => {
@@ -51,9 +48,11 @@ export default function DailyButton() {
     recordCompletion(state);
     setInfo({
       number: getHexleNumber(todayKey),
-      full: versionInfo(state, DAILY_COUNT),
-      beginner: versionInfo(state, BEGINNER_COUNT),
+      full: versionProgress(state, DAILY_COUNT),
+      beginner: versionProgress(state, BEGINNER_COUNT),
       streak: getHexleStats(todayKey).currentStreak, // shared by both versions
+      // Past days whose full Hexle is still to be finished.
+      toPlay: getArchiveDays().filter((day) => !day.isToday && !day.full.done).length,
     });
     // Warm up today's puzzles so they're ready by the time the player clicks.
     prefetchDailyMaps(todayKey);
@@ -61,7 +60,7 @@ export default function DailyButton() {
 
   if (!info) return null;
 
-  const { number, full, beginner, streak } = info;
+  const { number, full, beginner, streak, toPlay } = info;
   const doneSubtitle = (total) => `${formatTime(total)}${streak > 0 ? ` · 🔥 ${streak} day streak` : ""}`;
 
   const remaining = DAILY_COUNT - full.solved;
@@ -91,20 +90,40 @@ export default function DailyButton() {
       : `First ${BEGINNER_COUNT} puzzles of Hexle #${number}`,
   };
 
+  // The archive is for signed-in players (signed-out ones get a sign-in prompt on click).
+  const archiveBanner = {
+    title: "Hexle Archive",
+    subtitle:
+      !session && authReady
+        ? "Sign in to play"
+        : toPlay > 0
+        ? `${toPlay} past Hexle${toPlay === 1 ? "" : "s"} to play`
+        : "All caught up",
+  };
+
   return (
     <div className="dailyRow">
       <Banner
         {...fullBanner}
         done={full.done}
         fresh={!full.started}
-        full
+        variant="full"
         onClick={() => router.push(HEXLE_MODES.full.path)}
       />
-      {/* Beginner is just the first puzzles, so it isn't needed once the full Hexle is done. */}
-      {!full.done && (
+      {/* Beginner is just the first puzzles, so once the full Hexle is done the archive takes its place. */}
+      {full.done ? (
+        <Banner
+          {...archiveBanner}
+          icon={<FiArchive />}
+          variant="archive"
+          compact
+          onClick={() => openArchive({ mode: HEXLE_MODES.full.id })}
+        />
+      ) : (
         <Banner
           {...beginnerBanner}
           done={beginner.done}
+          variant="beginner"
           compact
           onClick={() => router.push(HEXLE_MODES.beginner.path)}
         />
@@ -123,16 +142,17 @@ export default function DailyButton() {
   );
 }
 
-function Banner({ title, subtitle, done, fresh = false, full = false, compact = false, onClick }) {
+/** `variant`: "full" (orange), "beginner" (green) or "archive" (purple). */
+function Banner({ title, subtitle, done = false, fresh = false, variant, compact = false, icon, onClick }) {
   return (
     <>
       <button
-        className={`dailyButton ${full ? "full" : ""} ${done ? "done" : fresh ? "fresh" : ""} ${
+        className={`dailyButton ${variant} ${done ? "done" : fresh ? "fresh" : ""} ${
           compact ? "compact" : ""
         }`}
         onClick={onClick}
       >
-        <span className="dailyIcon">{done ? <FiCheckCircle /> : <FiCalendar />}</span>
+        <span className="dailyIcon">{done ? <FiCheckCircle /> : icon ?? <FiCalendar />}</span>
         <span className="dailyText">
           <span className="dailyTitle">{title}</span>
           <span className="dailySubtitle">{subtitle}</span>
@@ -147,7 +167,7 @@ function Banner({ title, subtitle, done, fresh = false, full = false, compact = 
           padding: 10px 22px;
           border-radius: 14px;
           border: 4px solid #fff;
-          background-color: #a3bf56;
+          background-color: ${HEXLE_BEGINNER_COLOR};
           color: #fff;
           cursor: pointer;
           font-family: sans-serif;
@@ -156,7 +176,7 @@ function Banner({ title, subtitle, done, fresh = false, full = false, compact = 
           user-select: none;
         }
         .dailyButton:hover {
-          background-color: #8fae45;
+          background-color: ${HEXLE_BEGINNER_HOVER};
         }
         .dailyButton:active {
           transform: scale(0.97);
@@ -166,6 +186,12 @@ function Banner({ title, subtitle, done, fresh = false, full = false, compact = 
         }
         .dailyButton.full:hover {
           background-color: ${HEXLE_FULL_HOVER};
+        }
+        .dailyButton.archive {
+          background-color: ${HEXLE_ARCHIVE_COLOR};
+        }
+        .dailyButton.archive:hover {
+          background-color: ${HEXLE_ARCHIVE_HOVER};
         }
         .dailyButton.fresh {
           animation: dailyPulse 1.8s ease-in-out infinite;
