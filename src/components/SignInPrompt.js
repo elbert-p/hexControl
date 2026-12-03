@@ -14,12 +14,13 @@ export default function SignInPrompt({ onBeforeSignIn }) {
           fontFamily: "sans-serif",
           fontSize: "18px",
           paddingTop: "8px",
+          lineHeight: 1.5,
           textAlign: "center",
         }}
       >
-        Sign in to play every past Hexle and
+        Sign in to play every past Hexle,
         <br />
-        store your progress across devices
+        and store your progress across devices.
       </div>
       <GoogleSignInButton onBeforeSignIn={onBeforeSignIn} />
     </div>
