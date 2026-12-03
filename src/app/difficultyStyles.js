@@ -43,6 +43,10 @@ export const HEXLE_ARCHIVE_HOVER = "#8a71c9";
 /** Outline marking a finished Hexle day: thick for the full Hexle, thin for the Beginner. */
 export const HEXLE_DONE_OUTLINE = "#228B22";
 
+/** Gold marking a best time: the ring on the archive's best day's outline, and its time. */
+export const HEXLE_BEST_GOLD = "#FFC428";
+export const HEXLE_BEST_TEXT = "#a87a00"; // a deeper gold that stays readable as text
+
 /** Difficulty → hex tile color on the level select map. */
 export function difficultyColor(diff) {
   switch (diff) {

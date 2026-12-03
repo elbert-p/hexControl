@@ -8,6 +8,8 @@ import HexIcon from "./HexIcon";
 import { useAuth } from "../context/AuthContext";
 import {
   HEXLE_BEGINNER_COLOR,
+  HEXLE_BEST_GOLD,
+  HEXLE_BEST_TEXT,
   HEXLE_DONE_OUTLINE,
   HEXLE_FULL_COLOR,
 } from "../app/difficultyStyles";
@@ -70,6 +72,12 @@ export default function HexleArchive({ initialMode = "full", initialMonth = null
       ...Array.from({ length }, (_, i) => toDateKey(new Date(start.getFullYear(), start.getMonth(), i + 1))),
     ];
   }, [month]);
+
+  // The fastest finish of the selected version, on any day (it may be in another month).
+  const bestTotal = useMemo(() => {
+    const totals = [...days.values()].filter((day) => day[mode].done).map((day) => day[mode].total);
+    return totals.length ? Math.min(...totals) : null;
+  }, [days, mode]);
 
   const beginner = mode === "beginner";
   const { count } = HEXLE_MODES[mode];
@@ -135,7 +143,14 @@ export default function HexleArchive({ initialMode = "full", initialMonth = null
             : progress.started
             ? `${progress.solved}/${count}`
             : "";
-          const status = progress.done ? "finished" : progress.started ? "in progress" : "not played";
+          const isBest = progress.done && progress.total === bestTotal;
+          const status = isBest
+            ? "finished, best time"
+            : progress.done
+            ? "finished"
+            : progress.started
+            ? "in progress"
+            : "not played";
           return (
             <button
               key={date}
@@ -149,11 +164,12 @@ export default function HexleArchive({ initialMode = "full", initialMonth = null
                 color={DAY_FILL}
                 strokeColor={outline.color}
                 strokeWidth={outline.width}
+                ringColor={isBest ? HEXLE_BEST_GOLD : undefined}
                 textColor="#333"
                 size={40}
                 fontSize="44"
               />
-              <span className="archiveCaption">{caption}</span>
+              <span className={`archiveCaption ${isBest ? "best" : ""}`}>{caption}</span>
             </button>
           );
         })}
@@ -292,11 +308,15 @@ export default function HexleArchive({ initialMode = "full", initialMonth = null
           line-height: 14px;
           color: #333;
         }
+        .archiveCaption.best {
+          color: ${HEXLE_BEST_TEXT};
+        }
         .archiveLegend {
           display: flex;
+          flex-wrap: wrap;
           justify-content: center;
           align-items: center;
-          gap: 12px;
+          gap: 4px 12px;
           margin-top: 10px;
           font-family: sans-serif;
           font-size: 12px;

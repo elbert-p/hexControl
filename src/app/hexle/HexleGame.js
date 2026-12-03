@@ -752,7 +752,6 @@ function HexleDay({ version, archiveDate }) {
           onContinue={canContinue ? () => router.push(fullPath) : null}
           archive={isArchive}
           onArchive={() => openArchive({ mode: version, month: state.date })}
-          onToday={() => router.push(path)}
         />
       )}
     </div>

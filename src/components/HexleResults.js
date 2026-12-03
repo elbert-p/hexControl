@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { FiArchive, FiChevronRight, FiShare2 } from "react-icons/fi";
+import { FiArchive, FiShare2 } from "react-icons/fi";
 import HexIcon from "./HexIcon";
 import Modal from "./Modal";
 import {
@@ -16,7 +16,6 @@ import {
   formatHexleDate,
   formatTime,
   getHexleNumber,
-  getTodayKey,
   msUntilLocalMidnight,
   totalTime,
 } from "../app/hexle/daily";
@@ -42,8 +41,7 @@ async function copyText(text) {
  * Wordle-style end-of-gauntlet popup: total time, stats, per-puzzle times,
  * next-Hexle countdown and a share button. `puzzles`/`times` are the version's puzzles
  * (all 5, or the Beginner's first 3); `onContinue` adds a "Finish full Hexle" button and
- * `onArchive` opens the archive. For a past day (`archive`), the date is shown and the
- * countdown is swapped for a way back to today's Hexle (`onToday`).
+ * `onArchive` opens the archive. For a past day (`archive`), the date is shown too.
  */
 export default function HexleResults({
   dateKey,
@@ -59,18 +57,18 @@ export default function HexleResults({
   onContinue,
   onArchive,
   archive = false,
-  onToday,
 }) {
   const [remaining, setRemaining] = useState(() => msUntilLocalMidnight());
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
 
   useEffect(() => {
-    if (archive) return; // no countdown on a past day
     const id = setInterval(() => setRemaining(msUntilLocalMidnight()), 1000);
-    return () => clearInterval(id);
-  }, [archive]);
-  useEffect(() => () => clearTimeout(toastTimerRef.current), []);
+    return () => {
+      clearInterval(id);
+      clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const showToast = (message) => {
     setToast(message);
@@ -172,23 +170,12 @@ export default function HexleResults({
           {hasHistoryAvg && <div className="hexleHint">+/- vs. your average</div>}
 
           <div className="hexleFooter">
-            {archive ? (
-              // A past day has no countdown: in its place, a way to today's Hexle.
-              <button className="hexleNext hexleToday" onClick={onToday}>
-                <div className="hexleNextLabel">Today&apos;s Hexle</div>
-                <div className="hexleNextTime">
-                  Play #{getHexleNumber(getTodayKey())}
-                  <FiChevronRight style={{ verticalAlign: "middle", marginLeft: 2 }} />
-                </div>
-              </button>
-            ) : (
-              <div className="hexleNext">
-                <div className="hexleNextLabel">Next Hexle</div>
-                <div className="hexleNextTime">
-                  {remaining > 0 ? formatCountdown(remaining) : "Ready!"}
-                </div>
+            <div className="hexleNext">
+              <div className="hexleNextLabel">Next Hexle</div>
+              <div className="hexleNextTime">
+                {remaining > 0 ? formatCountdown(remaining) : "Ready!"}
               </div>
-            )}
+            </div>
             <div className="hexleDivider" />
             <button className="overlayButton hexleShare" onClick={handleShare}>
               Share <FiShare2 style={{ verticalAlign: "middle", marginLeft: 6 }} />
@@ -400,17 +387,6 @@ export default function HexleResults({
         }
         .hexleFull:hover {
           background-color: ${HEXLE_FULL_HOVER};
-        }
-        .hexleToday {
-          padding: 4px 0;
-          border: none;
-          border-radius: 10px;
-          background: none;
-          cursor: pointer;
-          font: inherit;
-        }
-        .hexleToday:hover {
-          background: #eef6f8;
         }
         .hexleLinks {
           display: flex;

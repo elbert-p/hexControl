@@ -198,8 +198,8 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
         {hexleStats && hexleStats.played > 0 ? (
           <>
             Played:&nbsp;{hexleStats.played}, Streak:&nbsp;{hexleStats.currentStreak}
-            &nbsp;(Max:&nbsp;{hexleStats.maxStreak}), Best time:&nbsp;{timeOrDash(hexleStats.bestTotal)},
-            Avg time:&nbsp;{timeOrDash(hexleStats.avgTotal)}
+            &nbsp;(Max:&nbsp;{hexleStats.maxStreak}), Best Time:&nbsp;{timeOrDash(hexleStats.bestTotal)},
+            Avg Time:&nbsp;{timeOrDash(hexleStats.avgTotal)}
           </>
         ) : (
           "None yet - play today's!"
@@ -208,8 +208,8 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
       {/* Played and streaks are shared; the Beginner (first 3 puzzles) has its own times. */}
       {beginnerStats && beginnerStats.played > 0 && (
         <li style={{ marginTop: "15px" }}>
-          <strong>Beginner Hexle:</strong> Best time:&nbsp;{timeOrDash(beginnerStats.bestTotal)},
-          Avg time:&nbsp;{timeOrDash(beginnerStats.avgTotal)}
+          <strong>Beginner Hexle:</strong> Best Time:&nbsp;{timeOrDash(beginnerStats.bestTotal)},
+          Avg Time:&nbsp;{timeOrDash(beginnerStats.avgTotal)}
         </li>
       )}
     </ul>
