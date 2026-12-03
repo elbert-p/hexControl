@@ -1,9 +1,11 @@
 // Editor document + undo history + small persistence helpers.
-import { hashString } from "../app/seededRandom.js";
 
-/** doc = { name, regionSize, colorToWin, cells: [{q, r, color}], locks: { "q,r": color } } */
-export function makeDoc({ name = "Untitled", regionSize = 7, colorToWin = 1, cells = [], locks = {} } = {}) {
-  return { name, regionSize, colorToWin, cells: cells.map(({ q, r, color }) => ({ q, r, color })), locks: { ...locks } };
+/**
+ * doc = { name, note, regionSize, colorToWin, cells: [{q, r, color}], locks: { "q,r": color }, savedId }
+ * savedId links the doc to its entry in lab-data/saved.json (Save updates that entry).
+ */
+export function makeDoc({ name = "Untitled", note = "", regionSize = 7, colorToWin = 1, cells = [], locks = {}, savedId = null } = {}) {
+  return { name, note, regionSize, colorToWin, cells: cells.map(({ q, r, color }) => ({ q, r, color })), locks: { ...locks }, savedId };
 }
 
 export function docFromPuzzle(p) {
@@ -12,18 +14,13 @@ export function docFromPuzzle(p) {
 
 export const toMapData = (cells) => cells.map(({ q, r, color }) => ({ q, r, s: -q - r, color }));
 
+/** Changes whenever anything the solver cares about changes. */
 export function mapSignature(doc) {
   const cells = doc.cells
     .map((c) => `${c.q},${c.r},${c.color}`)
     .sort()
     .join(";");
   return `${doc.regionSize}|${doc.colorToWin}|${cells}`;
-}
-
-/** Stable id for a map (ratings are keyed by it). */
-export function mapId(mapData, regionSize, colorToWin) {
-  const sig = mapSignature({ regionSize, colorToWin, cells: mapData });
-  return "m" + hashString(sig).toString(36) + hashString(sig + "#").toString(36);
 }
 
 export function historyReducer(state, action) {

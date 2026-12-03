@@ -1,0 +1,4599 @@
+[
+ {
+  "id": "m18t27m7w23u92",
+  "name": "sizes-best #85 · 5★",
+  "note": "Rated 5★ in the old lab.\nOld lab numbers: most constrained blue had 23 possible groups, 0 footholds, typical blue 176 groups; mock-player effort 11.6 (extreme).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795377791172
+ },
+ {
+  "id": "mbinsqh1vd1vsf",
+  "name": "#8 · 5★",
+  "note": "Rated 5★ in the old lab.\nOld lab numbers: most constrained blue had 5 possible groups, 1 footholds, typical blue 28 groups; mock-player effort 5.2 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795368044544
+ },
+ {
+  "id": "mhor43h2n24h6",
+  "name": "#6 · 5★",
+  "note": "Rated 5★ in the old lab.\nOld lab numbers: most constrained blue had 17 possible groups, 0 footholds, typical blue 28 groups; mock-player effort 9.6 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 4,
+  "complete": true,
+  "savedAt": 1795368038196
+ },
+ {
+  "id": "m1tspw8nsdurkf",
+  "name": "finds-best-per-config #62 · 5★",
+  "note": "Rated 5★ in the old lab.\nOld lab numbers: most constrained blue had 22 possible groups, 0 footholds, typical blue 50 groups; mock-player effort 8.7 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795362236992
+ },
+ {
+  "id": "maxf9k11kas39s",
+  "name": "sizes-best #73 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 52 possible groups, 0 footholds, typical blue 58 groups; mock-player effort 8.7 (hard).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 4,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795378620869
+ },
+ {
+  "id": "m18ek32koof1qg",
+  "name": "sizes-best #86 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 23 possible groups, 0 footholds, typical blue 151 groups; mock-player effort 11.2 (extreme).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795377797645
+ },
+ {
+  "id": "mrj4hw6j0vnxw",
+  "name": "sizes-best #84 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 22 possible groups, 0 footholds, typical blue 28 groups; mock-player effort 6.8 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795377385688
+ },
+ {
+  "id": "mkz4ihoq9bhuf",
+  "name": "finds-hardest #23 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 16 possible groups, 0 footholds, typical blue 50 groups; mock-player effort 10.3 (extreme).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 5,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795373850263
+ },
+ {
+  "id": "mipcrogzv3l6",
+  "name": "finds-hidden-splits #52 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 2 possible groups, 2 footholds, typical blue 7 groups; mock-player effort 6.4 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -1,
+    "r": -5,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 5,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795373464442
+ },
+ {
+  "id": "mjlhha1479cvb",
+  "name": "finds-interlocked #1 · 4★",
+  "note": "Rated 4★ in the old lab.\nOld lab numbers: most constrained blue had 14 possible groups, 0 footholds, typical blue 36 groups; mock-player effort 6.1 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 5,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795300453840
+ },
+ {
+  "id": "m10lfu7xixf71n",
+  "name": "sizes-small-hard #6 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 11 possible groups, 0 footholds, typical blue 19 groups; mock-player effort 5.6 (hard).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795375787331
+ },
+ {
+  "id": "m1in29t5iqs1kk",
+  "name": "finds-hidden-splits #40 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 4 possible groups, 1 footholds, typical blue 13 groups; mock-player effort 6.1 (hard).",
+  "regionSize": 6,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -5,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 5,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 6,
+  "complete": true,
+  "savedAt": 1795373039081
+ },
+ {
+  "id": "m9umjsc1uq013y",
+  "name": "finds-hardest #12 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 15 possible groups, 0 footholds, typical blue 53 groups; mock-player effort 6.9 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 2,
+  "complete": true,
+  "savedAt": 1795369055933
+ },
+ {
+  "id": "m11mu12n1mdf0s4",
+  "name": "finds-hardest #6 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 16 possible groups, 0 footholds, typical blue 39 groups; mock-player effort 11.2 (extreme).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": -5,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -6,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795363215002
+ },
+ {
+  "id": "mfd1z61n624sq",
+  "name": "finds-hidden-splits #37 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 14 possible groups, 0 footholds, typical blue 56 groups; mock-player effort 7.6 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 3,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795300920932
+ },
+ {
+  "id": "m1m8ggl81kdtcdt",
+  "name": "finds-hidden-splits #27 · 3★",
+  "note": "Rated 3★ in the old lab.\nOld lab numbers: most constrained blue had 1 possible groups, 7 footholds, typical blue 6 groups; mock-player effort 1.0 (easy).",
+  "regionSize": 5,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -5,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 4,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795300669229
+ },
+ {
+  "id": "m192ylae1bb2xee",
+  "name": "sizes-best #87 · 2★",
+  "note": "Rated 2★ in the old lab.\nOld lab numbers: most constrained blue had 4 possible groups, 1 footholds, typical blue 66 groups; mock-player effort 11.2 (extreme).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 6,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 6,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795378449769
+ },
+ {
+  "id": "mpvhu4eb0q8xp",
+  "name": "sizes-best #88 · 2★",
+  "note": "Rated 2★ in the old lab.\nOld lab numbers: most constrained blue had 4 possible groups, 1 footholds, typical blue 73 groups; mock-player effort 11.2 (extreme).",
+  "regionSize": 8,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 6,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 6,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795378448769
+ },
+ {
+  "id": "m1wykgsj199nwar",
+  "name": "finds-hidden-splits #9 · 2★",
+  "note": "Rated 2★ in the old lab.\nOld lab numbers: most constrained blue had 25 possible groups, 0 footholds, typical blue 60 groups; mock-player effort 4.1 (medium).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 4,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 5,
+  "complete": true,
+  "savedAt": 1795373162697
+ },
+ {
+  "id": "m1qqfr3il3jnf5",
+  "name": "finds-multi-shattered #12 · 2★",
+  "note": "Rated 2★ in the old lab.\nOld lab numbers: most constrained blue had 7 possible groups, 0 footholds, typical blue 88 groups; mock-player effort 6.3 (hard).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -5,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795298427471
+ },
+ {
+  "id": "m9mo7qk1deczfl",
+  "name": "finds-hidden-splits #49 · 1★",
+  "note": "Rated 1★ in the old lab.\nOld lab numbers: most constrained blue had 4 possible groups, 3 footholds, typical blue 9 groups; mock-player effort 5.2 (hard).",
+  "regionSize": 5,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": -1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -4,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 4,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": 5,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 5,
+    "color": 0
+   },
+   {
+    "q": -4,
+    "r": 6,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 2,
+  "complete": true,
+  "savedAt": 1795363845561
+ },
+ {
+  "id": "m1q0ifoho89tuz",
+  "name": "finds-hidden-splits #6 · 1★",
+  "note": "Rated 1★ in the old lab.\nOld lab numbers: most constrained blue had 8 possible groups, 1 footholds, typical blue 17 groups; mock-player effort 3.0 (intermediate).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -5,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -5,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -3,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 13,
+  "complete": true,
+  "savedAt": 1795362426434
+ },
+ {
+  "id": "m1a5p8sj19ntttk",
+  "name": "finds-multi-shattered #25 · 1★",
+  "note": "Rated 1★ in the old lab.\nOld lab numbers: most constrained blue had 4 possible groups, 2 footholds, typical blue 19 groups; mock-player effort 4.1 (medium).",
+  "regionSize": 7,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 1,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795300719841
+ },
+ {
+  "id": "mv48fomlg6vo",
+  "name": "finds-multi-shattered #14 · 1★",
+  "note": "Rated 1★ in the old lab.\nOld lab numbers: most constrained blue had 7 possible groups, 1 footholds, typical blue 12 groups; mock-player effort 4.3 (medium).",
+  "regionSize": 5,
+  "colorToWin": 1,
+  "cells": [
+   {
+    "q": 3,
+    "r": -4,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -4,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -3,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -3,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": -2,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 4,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": 5,
+    "r": -2,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": -1,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 3,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": 4,
+    "r": -1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 0,
+    "r": 0,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 0,
+    "color": 0
+   },
+   {
+    "q": -2,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": 2,
+    "r": 1,
+    "color": 0
+   },
+   {
+    "q": 3,
+    "r": 1,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": -1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 1,
+    "r": 2,
+    "color": 0
+   },
+   {
+    "q": 2,
+    "r": 2,
+    "color": 1
+   },
+   {
+    "q": -2,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": -1,
+    "r": 3,
+    "color": 0
+   },
+   {
+    "q": 0,
+    "r": 3,
+    "color": 1
+   },
+   {
+    "q": 1,
+    "r": 3,
+    "color": 0
+   }
+  ],
+  "locks": {},
+  "solutions": 1,
+  "complete": true,
+  "savedAt": 1795298087309
+ }
+]

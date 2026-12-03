@@ -2,7 +2,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useLayoutEffect, useRef, useMemo } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { HexGrid, Layout, Hexagon } from "react-hexgrid";
 import ClipperLib from "clipper-lib";
@@ -12,6 +12,7 @@ import { useAuth } from "../../context/AuthContext";
 import { difficultyColor } from "../difficultyStyles";
 import DailyButton from "../../components/DailyButton";
 import CenteredStage from "../../components/CenteredStage";
+import { hexKey, isUnlocked, isVisible } from "../unlocks";
 // import InstallPrompt from '../../components/InstallPrompt';
 
 // console.log(puzzles[5].mapData)
@@ -61,24 +62,6 @@ function applyMigrations({ puzzles, counts }, removed, moved) {
   return { puzzles, counts };
 }
 
-
-/** Generate a unique key for each hex based on its coordinates */
-function hexKey(q, r, s) {
-  return `${q},${r},${s}`;
-}
-
-/** Retrieve neighboring hex keys */
-function getNeighborKeys(q, r, s) {
-  const directions = [
-    [1, 0, -1],
-    [1, -1, 0],
-    [0, -1, 1],
-    [-1, 0, 1],
-    [-1, 1, 0],
-    [0, 1, -1],
-  ];
-  return directions.map(([dq, dr, ds]) => `${q + dq},${r + dr},${s + ds}`);
-}
 
 /** Convert hex coordinates to pixel positions (pointy-top) */
 function hexToPixel(q, r, layout) {
@@ -239,15 +222,19 @@ function HexGridSelector({ puzzles, completedPuzzles }) {
       .filter(Boolean);
   }, [completedPuzzles, puzzles]);
 
-  // gate the “?” puzzle until these IDs are in completedPuzzles
-  const prereqs = ["6","7","9","11","13"];
+  // The "?" level is hidden until its prerequisites are done (see unlocks.js).
   const visiblePuzzles = useMemo(
+    () => puzzles.filter((p) => isVisible(p, completedPuzzles)),
+    [puzzles, completedPuzzles]
+  );
+
+  // Hexes that can be clicked: completed levels and their neighbors.
+  const unlockedKeys = useMemo(
     () =>
-      puzzles.filter(
-        p =>
-          p.id !== "?" ||
-          completedPuzzles.includes("?") ||
-          prereqs.every(id => completedPuzzles.includes(id))
+      new Set(
+        puzzles
+          .filter((p) => isUnlocked(p, completedPuzzles, puzzles))
+          .map((p) => hexKey(p.q, p.r, p.s))
       ),
     [puzzles, completedPuzzles]
   );
@@ -317,18 +304,9 @@ function onHexMouseDown(q, r, s, e) {
   initialHexRef.current = k;
   dragOccurredRef.current = false;
 
-  if (selectedCells.has(k)) {
+  if (unlockedKeys.has(k)) {
     setIsDragging(true);
     setActiveSelection(new Set([k]));
-  } else {
-    // Check if the clicked cell is a neighbor to any selected cell
-    const neighbors = getNeighborKeys(q, r, s);
-    const isNeighbor = neighbors.some((neighbor) => selectedCells.has(neighbor));
-    
-    if (isNeighbor) {
-      setIsDragging(true);
-      setActiveSelection(new Set([k]));
-    }
   }
 }
 
@@ -342,19 +320,7 @@ function onHexMouseDown(q, r, s, e) {
       dragOccurredRef.current = true;
     }
 
-    if (selectedCells.has(k)) {
-      setActiveSelection(new Set([k]));
-      return;
-    }
-
-    // Check if the hex is adjacent to any selected cell
-    const neighbors = getNeighborKeys(q, r, s);
-    const isNeighbor = neighbors.some((neighbor) => selectedCells.has(neighbor));
-
-    if (isNeighbor) {
-      setActiveSelection(new Set([k]));
-    } else {
-      setActiveSelection(new Set([]));    }
+    setActiveSelection(unlockedKeys.has(k) ? new Set([k]) : new Set([]));
   }
 
   /** Handle mouse up to finalize selection and navigate */
@@ -514,20 +480,19 @@ function onHexMouseDown(q, r, s, e) {
 export default function PuzzleSelectPage() {
   const router = useRouter();
   // const { session } = useAuth();
-  const { notifyLocalDataUpdated, localDataVersion } = useAuth();
+  const { notifyLocalDataUpdated, localDataVersion, authReady } = useAuth();
 
 
-  // State to track completed puzzles and loading status
   const [completedPuzzles, setCompletedPuzzles] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let didMigrate = false;
+    let loadedPuzzles = [];
     console.log("localDataVersion changed:", localDataVersion);
   
     try {
       const storedVersion  = Number(localStorage.getItem("lastVersion") || 0);
-      let   loadedPuzzles  = JSON.parse(localStorage.getItem("completedPuzzles") || "[]");
+      loadedPuzzles        = JSON.parse(localStorage.getItem("completedPuzzles") || "[]");
       let   completionCnts = JSON.parse(localStorage.getItem("puzzleCompletionCounts") || "{}");
   
       if (storedVersion < CURRENT_VERSION) {
@@ -550,45 +515,24 @@ export default function PuzzleSelectPage() {
         localStorage.setItem("puzzleCompletionCounts", JSON.stringify(completionCnts));
         localStorage.setItem("lastVersion",            String(CURRENT_VERSION));
       }
-  
-      setCompletedPuzzles(loadedPuzzles);
     } catch (err) {
       console.error("Failed to load or migrate puzzles:", err);
-      setCompletedPuzzles([]);
-    } finally {
-      setIsLoading(false);
+      loadedPuzzles = [];
+    }
+    setCompletedPuzzles(loadedPuzzles);
+
+    // New players start on Level 0. Wait for the auth check first: right after Google
+    // sign-in this device is still empty while the account's progress is pulled in.
+    // replace (not push) so Back doesn't return here and bounce them straight back.
+    if (authReady && loadedPuzzles.length === 0) {
+      router.replace(`/puzzle/${puzzles[0].id}`);
     }
   
     if (didMigrate) {
       console.log("Migration completed. New version:", CURRENT_VERSION);
       notifyLocalDataUpdated();
     }
-  }, [localDataVersion]);
-    
-
-  // // Load completed puzzles from localStorage with migration
-  // useEffect(() => {
-  //   try {
-  //     const migratedPuzzles = loadAndMigrateCompletedPuzzles();
-  //     setCompletedPuzzles(migratedPuzzles);
-  //   } catch (error) {
-  //     console.error("Failed to load completed puzzles from localStorage:", error);
-  //     setCompletedPuzzles([]);
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }, []);
-
-  /**
-   * Perform redirect if no puzzles are completed.
-   * Using useLayoutEffect to ensure the redirect happens before paint.
-   */
-  useLayoutEffect(() => {
-    if (!isLoading && completedPuzzles.length === 0 && puzzles.length > 0) {
-      const firstPuzzle = puzzles[0];
-      router.push(`/puzzle/${firstPuzzle.id}`);
-    }
-  }, [isLoading, completedPuzzles, puzzles, router]);
+  }, [localDataVersion, authReady, router]);
 
   // If no completed puzzles, do not render HexGridSelector (redirect is in progress)
   if (completedPuzzles.length === 0) {

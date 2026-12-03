@@ -52,6 +52,18 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
     }
   }, [localDataVersion]);
 
+  // New players start on Level 0: open How To Play for them until they've completed a level.
+  useEffect(() => {
+    if (puzzleId !== "0") return;
+    try {
+      if (JSON.parse(localStorage.getItem("completedPuzzles") || "[]").length === 0) {
+        setOverlayType("howToPlay");
+      }
+    } catch (err) {
+      console.error("Error parsing completedPuzzles:", err);
+    }
+  }, [puzzleId]);
+
   const puzzles = puzzlesProp ?? allPuzzles;
   const completedPuzzles = completedProp ?? storedCompleted;
 
@@ -354,14 +366,6 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
       ? profileOverlayContent
       : howToPlayOverlayContent;
 
-  const pulseAnimationStyle =
-    puzzleId === "0"
-      ? {
-          animation: "pulse 1.5s infinite",
-          borderRadius: "50%",
-        }
-      : {};
-
   return (
     <>
       <header
@@ -475,7 +479,6 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
               display: "flex",
               alignItems: "center",
               padding: "0",
-              ...pulseAnimationStyle,
             }}
             aria-label="How to Play"
           >
@@ -525,9 +528,15 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
                 marginBottom: "5px",
                 fontFamily: "sans-serif",
                 color: "#06404B",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "8px",
               }}
             >
               {overlayHeading}
+              {/* Same icon as the header button, so players know where to reopen this. */}
+              {overlayType === "howToPlay" && <FiHelpCircle aria-hidden="true" />}
             </h2>
             {overlayContent}
             {/* Circular Close Button */}
@@ -559,20 +568,6 @@ const PuzzleHeader = ({ puzzleId, isSelectMode = false, puzzles: puzzlesProp, co
       )}
 
       <style jsx>{`
-        @keyframes pulse {
-          0% {
-            background-color: #c6e2e9;
-            transform: scale(0.9);
-          }
-          50% {
-            background-color: yellow;
-            transform: scale(1.3);
-          }
-          100% {
-            background-color: #c6e2e9;
-            transform: scale(0.9);
-          }
-        }
         @keyframes backdropFadeIn {
           0% {
             background-color: rgba(255, 255, 255, 0);

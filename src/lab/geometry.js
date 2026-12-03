@@ -1,8 +1,7 @@
 // Pointy-top hex geometry for the lab's SVG boards (matches the game's layout).
-export const SQ3 = Math.sqrt(3);
+const SQ3 = Math.sqrt(3);
 export const DIRS = [[1, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1]];
 export const keyOf = (q, r) => `${q},${r}`;
-export const parseKey = (k) => k.split(",").map(Number);
 
 export const center = (q, r) => [SQ3 * (q + r / 2), 1.5 * r];
 
@@ -38,13 +37,13 @@ export function viewBoxFor(cells, pad = 1.2) {
 }
 
 /** Edges where `groupOf(key)` differs from the neighbor's (or no neighbor). */
-export function boundaryEdges(cells, groupOf, { skip } = {}) {
+export function boundaryEdges(cells, groupOf) {
   const has = new Set(cells.map((c) => keyOf(c.q, c.r)));
   const out = [];
   for (const c of cells) {
     const key = keyOf(c.q, c.r);
     const g = groupOf(key);
-    if (g === undefined || g === null || skip?.(key)) continue;
+    if (g === undefined || g === null) continue;
     DIRS.forEach(([dq, dr], d) => {
       const nk = keyOf(c.q + dq, c.r + dr);
       if (!has.has(nk) || groupOf(nk) !== g) out.push({ key, d, line: edgeLine(c.q, c.r, d) });

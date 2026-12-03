@@ -40,6 +40,9 @@ export const AuthProvider = ({ children }) => {
   /** Bump this when localStorage is mutated so components can re‑render */
   const [localDataVersion, setLocalDataVersion] = useState(0);
 
+  /** False until the startup session check (and any sign-in sync) has finished */
+  const [authReady, setAuthReady] = useState(false);
+
   const router = useRouter();
 
 
@@ -110,7 +113,7 @@ export const AuthProvider = ({ children }) => {
                 "[Auth] SIGNED_IN with a *different* user → backup & sync"
               );
               backupLocalProfile();
-              await syncNewAccount(currentSession.user);
+              if (await syncNewAccount(currentSession.user)) router.push('/');
             } else {
               console.log("[Auth] SIGNED_IN for the same user → no backup");
             }
@@ -133,7 +136,11 @@ export const AuthProvider = ({ children }) => {
         .data; // .data contains the subscription object
     };
 
-    init();
+    // Sign-in redirects land on Level Select, which waits for this before deciding
+    // whether the player is new (so it sees the account's progress, not an empty device).
+    init().finally(() => {
+      if (isMounted) setAuthReady(true);
+    });
 
     // Cleanup on unmount
     return () => {
@@ -360,12 +367,12 @@ export const AuthProvider = ({ children }) => {
         );
         console.log("[Auth] Local storage updated from existing Supabase data");
         notifyLocalDataUpdated();
-        router.push('/');
       }
       // Hexle data is merged (not replaced) so a first sign-in never loses today's game.
       if (await syncHexleWithAccount(user, { applyDaily: true })) {
         setLocalDataVersion((v) => v + 1);
       }
+      return hasAnyData; // true when local progress was replaced by the account's
     } catch (err) {
       console.error("[Auth] Error in syncNewAccount:", err);
     }
@@ -380,6 +387,7 @@ export const AuthProvider = ({ children }) => {
         session,
         localDataVersion,
         notifyLocalDataUpdated,
+        authReady,
       }}
     >
       {children}

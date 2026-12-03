@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lab:batch": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/lab/batch.mjs"
+    "lint": "next lint"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.4",
