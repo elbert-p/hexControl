@@ -11,7 +11,8 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
  * The bars never push the content off-center; it only moves (and, if needed, shrinks) when
  * there would otherwise be no gap between them.
  *
- * `boxSelector` picks the visible box inside `children` to center (e.g. ".dynamicWrapper").
+ * `boxSelector` picks the visible box inside `children` to center (e.g. ".puzzleStage": the
+ * puzzle card plus the buttons under it).
  * The content gets a definite-height flex column to size itself in, so components that
  * scale to their container keep working.
  */

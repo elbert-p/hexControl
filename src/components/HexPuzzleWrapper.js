@@ -7,6 +7,7 @@ import HexIcon from "./HexIcon";
 import { useRouter } from "next/navigation";
 import { usePuzzles } from "../context/puzzleContext";
 import { useAuth } from "../context/AuthContext";
+import PuzzleControls from "./PuzzleControls";
 
 export default function HexPuzzleWrapper({
   mapData,
@@ -39,6 +40,17 @@ export default function HexPuzzleWrapper({
   });
 
   const [puzzleCounted, setPuzzleCounted] = useState(false);
+
+  // Undo / Reset buttons. The board does the work (controlsRef) and reports what's possible.
+  const controlsRef = useRef(null);
+  const [controls, setControls] = useState({ canUndo: false, canReset: false });
+  // Hidden on boards that were never playable (reviewing a solved daily Hexle); a board that
+  // becomes read-only mid-play (solving, paused) keeps them, disabled, so nothing shifts.
+  // (A solved level being viewed shows Play again / Continue in their place.)
+  const [showControls, setShowControls] = useState(!readOnly);
+  useEffect(() => {
+    if (!readOnly) setShowControls(true);
+  }, [readOnly]);
 
   // Refs and state for scaling the puzzle if it's too tall
   const puzzleContainerRef = useRef(null);
@@ -84,6 +96,8 @@ export default function HexPuzzleWrapper({
   const [showOverlay, setShowOverlay] = useState(false);
   // Read-only (review) puzzles start in the static "View puzzle" look.
   const [showRegionFill, setShowRegionFill] = useState(!readOnly);
+  // A solved level being viewed ("View puzzle") offers Play again / Continue under the card.
+  const showContinueRow = puzzleCounted && !externallyManaged && !showOverlay && !showRegionFill;
 
   const incrementPuzzleCompletionCount = () => {
     const storedCounts = localStorage.getItem("puzzleCompletionCounts");
@@ -244,11 +258,14 @@ export default function HexPuzzleWrapper({
         userSelect: "none",
         fontWeight: "normal",}}>Generating Puzzle...</h2>
     </div>) : (
+    // The card plus the row of buttons under it. Pages that center the puzzle with
+    // CenteredStage use ".puzzleStage" as the box, so the buttons are centered with it.
+    <div className="puzzleStage" style={{ display: "flex", flexDirection: "column", minHeight: 0 }}>
     <div className="dynamicWrapper"
       style={{
         outline: "2px solid white",
         borderRadius: "20px",
-        margin: "20px",
+        // margin: in globals.css (smaller on small screens)
         minHeight: "0",
         minWidth: "0",
         maxWidth: "calc(100dvw - 30px)",
@@ -336,6 +353,8 @@ export default function HexPuzzleWrapper({
               regionSize={regionSize}
               sizeMultiplier={sizeMultiplier}
               onPuzzleStateChange={handlePuzzleStateChange}
+              controlsRef={controlsRef}
+              onControlsChange={setControls}
               puzzleComplete={isComplete}
               showRegionFill={showRegionFill}
               onAnimationComplete={() =>
@@ -418,10 +437,10 @@ export default function HexPuzzleWrapper({
             )}
           </div>
         </div>
-      )}
 
-      {/* New Continue button (rendered below dynamicWrapper) */}
-      {puzzleCounted && !externallyManaged && !showOverlay && !showRegionFill && (
+      {/* Row under the card: Undo / Reset while playing, swapped for Play again / Continue
+          once a solved level is being viewed */}
+      {(showContinueRow || showControls) && (
         <div
           style={{
             display: "flex",
@@ -429,20 +448,35 @@ export default function HexPuzzleWrapper({
             gap: "12px",
             marginTop: "0px",
             marginBottom: "10px",
+            flexShrink: 0,
           }}
         >
-          {isReplayable && (
-            <button className="overlayButton" onClick={handlePlayAgain}>
-              Play again
-            </button>
+          {showContinueRow ? (
+            <>
+              {isReplayable && (
+                <button className="overlayButton" onClick={handlePlayAgain}>
+                  Play again
+                </button>
+              )}
+              <button
+                className="overlayButton"
+                onClick={() => router.push("/puzzle-select")}
+              >
+                Continue
+              </button>
+            </>
+          ) : (
+            <PuzzleControls
+              canUndo={controls.canUndo}
+              canReset={controls.canReset}
+              onUndo={() => controlsRef.current?.undo()}
+              onReset={() => controlsRef.current?.reset()}
+            />
           )}
-          <button
-            className="overlayButton"
-            onClick={() => router.push("/puzzle-select")}
-          >
-            Continue
-          </button>
         </div>
+      )}
+      {/* end .puzzleStage */}
+      </div>
       )}
 
     </div>

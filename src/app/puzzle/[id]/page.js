@@ -78,7 +78,7 @@ export default function PuzzlePage() {
         // New players start here (Level Select redirects until a level is done), so show
         // the daily Hexle banner too — above the puzzle, without moving it off-center.
         <CenteredStage
-          boxSelector=".dynamicWrapper"
+          boxSelector=".puzzleStage"
           top={
             <div style={{ display: "flex", justifyContent: "center", padding: "14px 10px 0" }}>
               <DailyButton />

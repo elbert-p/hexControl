@@ -26,7 +26,8 @@ export const BEGINNER_COUNT = 3;
 
 export const HEXLE_MODES = {
   full: { id: "full", count: DAILY_COUNT, path: "/hexle", name: "Hexle" },
-  beginner: { id: "beginner", count: BEGINNER_COUNT, path: "/hexle/beginner", name: "Beginner Hexle" },
+  // headerName: the page title ("Beginner #32"); `name` is still used for results and sharing
+  beginner: { id: "beginner", count: BEGINNER_COUNT, path: "/hexle/beginner", name: "Beginner Hexle", headerName: "Beginner" },
 };
 
 /** Hexle #1 is this local date. */

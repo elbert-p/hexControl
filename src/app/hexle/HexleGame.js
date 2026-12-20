@@ -326,7 +326,7 @@ export default function HexleGame({ mode = "full" }) {
 
 function HexleDay({ version, archiveDate }) {
   const router = useRouter();
-  const { count, name, path } = HEXLE_MODES[version] ?? HEXLE_MODES.full;
+  const { count, name, headerName = name, path } = HEXLE_MODES[version] ?? HEXLE_MODES.full;
   // Played from the archive (a past day): counts for stats, not streaks, and needs an account.
   const isArchive = archiveDate !== null;
   const { openArchive } = useArchive();
@@ -635,12 +635,12 @@ function HexleDay({ version, archiveDate }) {
         alignItems: "center",
       }}
     >
-      <PuzzleHeader title={`${name} #${getHexleNumber(state.date)}`} isHexle />
+      <PuzzleHeader title={`${headerName} #${getHexleNumber(state.date)}`} isHexle />
 
       {/* The puzzle stays centered exactly as on a normal level; the strip above and the
           Results button below only move it if they'd otherwise touch it. */}
       <CenteredStage
-        boxSelector=".dynamicWrapper, .gateCard"
+        boxSelector=".puzzleStage, .gateCard"
         top={
           <ProgressStrip
             puzzles={puzzles}

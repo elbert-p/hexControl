@@ -88,6 +88,13 @@ export default function DailyButton() {
       : beginner.started
       ? `${formatTime(beginner.total)} · ${beginner.solved}/${BEGINNER_COUNT} solved`
       : `First ${BEGINNER_COUNT} puzzles of Hexle #${number}`,
+    // Narrow phones: a shorter version, so it fits on one line beside the full Hexle banner.
+    shortTitle: "Beginner",
+    shortSubtitle: beginner.done
+      ? formatTime(beginner.total)
+      : beginner.started
+      ? `${beginner.solved}/${BEGINNER_COUNT} solved`
+      : "First three levels",
   };
 
   // The archive is for signed-in players (signed-out ones get a sign-in prompt on click).
@@ -142,8 +149,25 @@ export default function DailyButton() {
   );
 }
 
-/** `variant`: "full" (orange), "beginner" (green) or "archive" (purple). */
-function Banner({ title, subtitle, done = false, fresh = false, variant, compact = false, icon, onClick }) {
+/**
+ * `variant`: "full" (orange), "beginner" (green) or "archive" (purple).
+ * `shortTitle` / `shortSubtitle` (optional) replace the text on narrow phones.
+ */
+function Banner({
+  title,
+  subtitle,
+  shortTitle,
+  shortSubtitle,
+  done = false,
+  fresh = false,
+  variant,
+  compact = false,
+  icon,
+  onClick,
+}) {
+  // With short text, both versions are rendered and CSS shows one (so server and client
+  // markup match). Kept inline in the JSX below: styled-jsx doesn't scope elements built
+  // in helper functions.
   return (
     <>
       <button
@@ -154,8 +178,26 @@ function Banner({ title, subtitle, done = false, fresh = false, variant, compact
       >
         <span className="dailyIcon">{done ? <FiCheckCircle /> : icon ?? <FiCalendar />}</span>
         <span className="dailyText">
-          <span className="dailyTitle">{title}</span>
-          <span className="dailySubtitle">{subtitle}</span>
+          <span className="dailyTitle">
+            {shortTitle ? (
+              <>
+                <span className="long">{title}</span>
+                <span className="short">{shortTitle}</span>
+              </>
+            ) : (
+              title
+            )}
+          </span>
+          <span className="dailySubtitle">
+            {shortSubtitle ? (
+              <>
+                <span className="long">{subtitle}</span>
+                <span className="short">{shortSubtitle}</span>
+              </>
+            ) : (
+              subtitle
+            )}
+          </span>
         </span>
       </button>
 
@@ -264,6 +306,18 @@ function Banner({ title, subtitle, done = false, fresh = false, variant, compact
           }
           .compact .dailyIcon {
             font-size: 20px;
+          }
+        }
+        .short {
+          display: none;
+        }
+        /* Too narrow for both banners' full text on one line */
+        @media (max-width: 480px) {
+          .long {
+            display: none;
+          }
+          .short {
+            display: inline;
           }
         }
       `}</style>

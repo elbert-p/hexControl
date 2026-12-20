@@ -1,7 +1,7 @@
 // /src/components/HexGridPuzzle.js
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback, useImperativeHandle } from "react";
 import { HexGrid, Layout, Hexagon } from "react-hexgrid";
 import ClipperLib from "clipper-lib";
 import solvePuzzle from "/src/app/solvePuzzle.js";
@@ -286,6 +286,8 @@ export default function HexGridPuzzle({
   regionSize = 3,
   sizeMultiplier = 1.5,
   onPuzzleStateChange,
+  controlsRef,             // Optional ref that gets { undo, reset } (for the wrapper's buttons)
+  onControlsChange,        // Optional: called with { canUndo, canReset } when either changes
   puzzleComplete,          // True when the puzzle is complete (from the wrapper)
   showRegionFill = true,
   onAnimationComplete,
@@ -311,6 +313,30 @@ export default function HexGridPuzzle({
 
   /* ADDED: History state to keep track of all previous selections for undo */
   const [history, setHistory] = useState([]);
+
+  // Undo / Reset, shared by the Z / R keys and the wrapper's buttons. Both are off while the
+  // board is read-only or showing its solved fill. Reset is saved in history, so it can be undone.
+  const editLocked = readOnly || (puzzleComplete && showRegionFill);
+  const canUndo = !editLocked && history.length > 0;
+  const canReset = !editLocked && selections.length > 0;
+
+  const undo = useCallback(() => {
+    if (!canUndo || isDragging) return;
+    setSelections(history[history.length - 1]);
+    setHistory(history.slice(0, -1));
+  }, [canUndo, isDragging, history]);
+
+  const reset = useCallback(() => {
+    if (!canReset || isDragging) return;
+    setHistory([...history, selections]);
+    setSelections([]);
+  }, [canReset, isDragging, history, selections]);
+
+  useImperativeHandle(controlsRef, () => ({ undo, reset }), [undo, reset]);
+
+  useEffect(() => {
+    onControlsChange?.({ canUndo, canReset });
+  }, [canUndo, canReset, onControlsChange]);
 
   // const sizeMultiplier = 1.5;
   // Base layout parameters
@@ -776,17 +802,11 @@ function getSelectionOutlineColor(selection, groupSize, wantedColor) {
 
       if (event.key === "z" || event.key === "Z") {
         event.preventDefault();
-        setHistory((prevHistory) => {
-          if (prevHistory.length === 0) return prevHistory;
-          const lastState = prevHistory[prevHistory.length - 1];
-          setSelections(lastState);
-          return prevHistory.slice(0, -1);
-        });
-      } else if (event.key === "r" || event.key === "R") {
+        undo();
+      } else if ((event.key === "r" || event.key === "R") && !event.ctrlKey && !event.metaKey) {
+        // (Ctrl/Cmd+R is left alone so it still reloads the page)
         event.preventDefault();
-        // Push current selections to history before resetting
-        setHistory((prevHistory) => [...prevHistory, selections]);
-        setSelections([]);
+        reset();
       }
     }
 
@@ -795,7 +815,7 @@ function getSelectionOutlineColor(selection, groupSize, wantedColor) {
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [selections, readOnly]);
+  }, [undo, reset, readOnly]);
 
   // Calculate dynamic width and height based on bounds
   const { minX, maxX, minY, maxY } = bounds;

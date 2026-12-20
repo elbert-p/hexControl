@@ -54,6 +54,7 @@ body {
 .dynamicWrapper {
   /* max-width: calc(100dvw - 40px); */
   padding: 20px;
+  margin: 20px;
 }
 .selectWrapper {
   padding: 40px;
@@ -71,6 +72,8 @@ body {
 @media (max-width: 600px), (max-height: 600px) { /* small screens */
   .dynamicWrapper {
     padding: 0px;
+    /* Closer above and below, so the gap over the Undo / Reset buttons matches the one under them */
+    margin: 10px 20px;
   }
   .selectWrapper {
     padding: 0px;
