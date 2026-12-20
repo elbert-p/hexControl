@@ -106,6 +106,14 @@ export default function DailyButton() {
         : toPlay > 0
         ? `${toPlay} past Hexle${toPlay === 1 ? "" : "s"} to play`
         : "All caught up",
+    // Narrow phones: shorter, like the Beginner banner
+    shortTitle: "Archive",
+    shortSubtitle:
+      !session && authReady
+        ? "Sign in"
+        : toPlay > 0
+        ? `${toPlay} Hexle${toPlay === 1 ? "" : "s"}`
+        : "Caught up",
   };
 
   return (
